@@ -1,0 +1,19 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.env.local
+.env.*
+.env.example
+
+# Runtime / generated artifacts (should not be committed)
+storage/
+output/
+data/qdrant/
+data/*.db
+data/*.db-journal

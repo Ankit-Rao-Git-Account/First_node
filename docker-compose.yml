@@ -1,0 +1,91 @@
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: requirement-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.1
+    container_name: requirement-qdrant
+    ports:
+      - "6333:6333"
+    volumes:
+      - ./data/qdrant:/qdrant/storage
+    restart: unless-stopped
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: requirement-api
+    command:
+      [
+        "python",
+        "-m",
+        "uvicorn",
+        "src.api:app",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8000",
+        "--reload"
+      ]
+    environment:
+      DATABASE_URL: sqlite:////app/data/requirement_studio.db
+      LOCAL_STORAGE_ROOT: /app/storage
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+      QDRANT_URL: http://qdrant:6333
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      - ./data:/app/data
+      - ./storage:/app/storage
+      - ./output:/app/output
+    ports:
+      - "8000:8000"
+    depends_on:
+      - redis
+      - qdrant
+    restart: unless-stopped
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: requirement-worker
+    command:
+      [
+        "python",
+        "-m",
+        "celery",
+        "-A",
+        "src.worker.celery_app.celery_app",
+        "worker",
+        "--loglevel=info"
+      ]
+    environment:
+      DATABASE_URL: sqlite:////app/data/requirement_studio.db
+      LOCAL_STORAGE_ROOT: /app/storage
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/0
+      QDRANT_URL: http://qdrant:6333
+      # Always-on per-node debug artifacts for LangGraph runs.
+      # Writes JSON files to ./output/debug_traces on the host.
+      REQUIREMENT_STUDIO_DEBUG_TRACE: "1"
+    env_file:
+      - .env
+    volumes:
+      - .:/app
+      - ./data:/app/data
+      - ./storage:/app/storage
+      - ./output:/app/output
+    depends_on:
+      - redis
+      - qdrant
+    restart: unless-stopped
