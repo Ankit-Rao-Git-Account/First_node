@@ -1,0 +1,1 @@
+i want to create a MCP for ODOO which should connect to any client such as claude or cursor and will perform read or write operations , it should have billing plans as well. we should use 40 plus tools for all operations. also add the each tools which need to be created.

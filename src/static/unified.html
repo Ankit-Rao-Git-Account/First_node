@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Requirement Studio</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg?v=questions-20260508">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/unified.css?v=questionnaire-docx-20260511">
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="brand">
+      <div>
+        <h1>Requirement Studio</h1>
+        <div class="brand-sub">Powered by Ahex Technologies</div>
+      </div>
+    </div>
+    <div id="status-pill" class="status-pill">Idle</div>
+  </header>
+
+  <!-- Main Container -->
+  <div class="main-container">
+    <!-- Left Panel: Input & Actions -->
+    <div class="left-panel">
+      <div class="input-topbar">
+        <div class="input-topbar-left">
+          <div class="field-mini">
+            <div class="field-mini-label">Title</div>
+            <input id="title" type="text" placeholder="Project title" value="inline-input.txt" autocomplete="off">
+          </div>
+          <div class="field-mini">
+            <div class="field-mini-label">Model override</div>
+            <input id="model" type="text" placeholder="Optional" autocomplete="off">
+          </div>
+        </div>
+      </div>
+
+      <div class="input-container">
+        <div class="upload-zone" id="upload-zone" role="button" tabindex="0" aria-label="Upload file">
+          <input type="file" id="file-input" accept=".txt,.md,.pdf,.docx,.eml">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+          </svg>
+          <div class="upload-text">Drop file or click to browse</div>
+          <div class="upload-hint">.txt .md .pdf .docx .eml</div>
+        </div>
+        <div id="selected-file" class="selected-file empty">No file selected.</div>
+
+        <textarea id="text-input" placeholder="Or paste your requirements, notes, or discovery session transcript here..."></textarea>
+      </div>
+
+      <div class="intake-context" aria-label="Project context">
+        <div class="field-mini">
+          <div class="field-mini-label">Project type</div>
+          <select id="project-type">
+            <option value="">Select type</option>
+            <option value="enterprise">Enterprise</option>
+            <option value="mvp">MVP</option>
+            <option value="mid_scale">Mid-scale</option>
+            <option value="startup">Startup / pilot</option>
+            <option value="internal_tool">Internal tool</option>
+            <option value="other">Other / unsure</option>
+          </select>
+        </div>
+        <div class="field-mini">
+          <div class="field-mini-label">Current status</div>
+          <select id="project-current-status">
+            <option value="">Select status</option>
+            <option value="not_developed">Not developed / greenfield</option>
+            <option value="partial_fe">Partially developed - frontend exists</option>
+            <option value="partial_be">Partially developed - backend exists</option>
+            <option value="partial_full_stack">Partially developed - FE + BE exist</option>
+            <option value="code_improvement">Code improvement / refactor</option>
+            <option value="other">Other / unsure</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="pill-row" aria-label="Run actions">
+        <button id="analyze-text" class="pill pill-primary">Analyze Text</button>
+        <button id="analyze-file" class="pill">Analyze File</button>
+        <button id="load-sample" class="pill">Load Sample</button>
+      </div>
+    </div>
+
+    <!-- Right Panel: Status & Progress -->
+    <div class="right-panel">
+      <div class="right-progress">
+        <div class="progress-bar" aria-hidden="true">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-label" id="progress-label">Ready</div>
+      </div>
+
+      <!-- Stepper -->
+      <div class="stepper" id="stepper" aria-label="Workflow steps"></div>
+
+      <!-- Review Section (inline, only when required) -->
+      <div class="collapsible-section hidden" id="review-section">
+        <div class="section-header" id="review-header">
+          <div class="section-title" id="review-title">Action required</div>
+          <div class="section-toggle" id="review-toggle">▼</div>
+        </div>
+        <div class="section-content open" id="review-content">
+          <div class="muted" id="review-description"></div>
+          <div id="review-body" class="review-body"></div>
+          <div class="review-actions">
+            <button id="export-questionnaire" class="pill hidden">Export Questionnaire DOCX</button>
+            <button id="submit-review" class="pill pill-primary">Submit</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coverage Section -->
+      <div class="collapsible-section">
+        <div class="section-header" onclick="toggleSection('coverage')">
+          <div class="section-title">Coverage</div>
+          <div class="section-toggle">▼</div>
+        </div>
+        <div class="section-content" id="coverage-content">
+          <div class="info-grid" id="coverage-grid"></div>
+        </div>
+      </div>
+
+      <!-- Result Section -->
+      <div class="collapsible-section">
+        <div class="section-header" onclick="toggleSection('result')">
+          <div class="section-title">Result</div>
+          <div class="section-toggle">▼</div>
+        </div>
+        <div class="section-content" id="result-content">
+          <div class="info-grid" id="result-grid"></div>
+        </div>
+      </div>
+
+      <!-- Tips Section -->
+      <div class="collapsible-section">
+        <div class="section-header" onclick="toggleSection('tips')">
+          <div class="section-title">Tips</div>
+          <div class="section-toggle">▼</div>
+        </div>
+        <div class="section-content" id="tips-content">
+          <div class="tips-list">
+            <div class="tips-item"><strong>Paste rough notes directly.</strong> The parser + LLM can handle messy input.</div>
+            <div class="tips-item"><strong>Answer reviews quickly.</strong> Discovery and approvals are the biggest accuracy levers.</div>
+            <div class="tips-item"><strong>Configure tech stack.</strong> Selecting stack and proficiency tightens estimate realism.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Panel + Bar -->
+  <div class="bottom-drawer" id="bottom-drawer">
+    <div class="bottom-content" id="bottom-requirements">
+      <div class="bottom-title">Structured output</div>
+      <div id="requirements" class="bottom-list muted">No requirements yet.</div>
+    </div>
+    <div class="bottom-content hidden" id="bottom-analyses">
+      <div class="bottom-title">Recent analyses</div>
+      <div id="saved-list" class="bottom-list muted">No saved analyses yet.</div>
+    </div>
+  </div>
+  <div class="bottom-bar" role="tablist" aria-label="Bottom tabs">
+    <button class="tab active" id="tab-requirements" role="tab" aria-selected="true" onclick="switchTab('requirements')">Structured output</button>
+    <button class="tab" id="tab-analyses" role="tab" aria-selected="false" onclick="switchTab('analyses')">Recent analyses</button>
+  </div>
+
+  <!-- Tech Stack Modal -->
+  <div class="modal-overlay" id="tech-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Configure Tech Stack</h3>
+        <button class="modal-close" onclick="closeTechModal()">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="tech-stack-grid">
+          <div class="tech-category">
+            <label>Frontend Framework</label>
+            <select id="frontend-select">
+              <option value="">Select...</option>
+              <option value="react">React</option>
+              <option value="vue">Vue.js</option>
+              <option value="angular">Angular</option>
+            </select>
+          </div>
+          <div class="tech-category">
+            <label>Backend Framework</label>
+            <select id="backend-select">
+              <option value="">Select...</option>
+              <option value="nodejs">Node.js</option>
+              <option value="python">Python/Django</option>
+              <option value="java">Java/Spring</option>
+            </select>
+          </div>
+          <div class="tech-category">
+            <label>Database</label>
+            <select id="database-select">
+              <option value="">Select...</option>
+              <option value="postgresql">PostgreSQL</option>
+              <option value="mysql">MySQL</option>
+              <option value="mongodb">MongoDB</option>
+            </select>
+          </div>
+        </div>
+        <div style="margin-top: 20px; display: flex; gap: 8px;">
+          <button class="btn btn-primary" onclick="saveTechStack()">Save Configuration</button>
+          <button class="btn btn-secondary" onclick="closeTechModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=questionnaire-docx-20260511"></script>
+</body>
+</html>

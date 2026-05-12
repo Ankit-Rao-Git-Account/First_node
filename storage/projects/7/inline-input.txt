@@ -1,0 +1,200 @@
+WEBSITE DEVELOPMENT REQUIREMENT DOCUMENT
+1. 🧠 PROJECT OVERVIEW
+Allwin Rx Buying Group currently supports approximately 400 independent pharmacy members. Each pharmacy operates under a primary vendor relationship and performs daily purchases through vendor platforms.
+We are seeking to build a new, modern web-based platform to:
+•	Centralize pharmacy purchase data
+•	Provide performance visibility (GCR%, rebates, etc.)
+•	Enable role-based access for different stakeholders
+•	Replace manual tracking and Excel-based workflows
+This system will be a data-driven web application (not a static website).
+2. 🎯 OBJECTIVE
+The primary objectives of the platform are:
+•	Provide daily visibility into pharmacy purchase performance
+•	Track and display GCR% (Generic Compliance Ratio)
+•	Help pharmacies understand rebate tiers and optimization opportunities
+•	Enable role-based access for different business users
+•	Centralize all operational data into a single platform
+3. 📊 DATA SOURCES & PROCESSING
+3.1 Daily Purchase Data
+•	Received daily at 10 AM via email
+•	Format: Excel file
+•	Data type: Month-to-date (MTD) purchase data
+•	Includes:
+o	Pharmacy accounts
+o	Drug categories (Brand, Generic, Rx, etc.)
+o	Purchase values
+o	GCR%
+
+Requirements:
+•	Ability to upload and process daily Excel files
+•	Map data to:
+o	Pharmacy
+o	Account number(s)
+•	Store and display updated data daily
+3.2 Monthly Rebate Data
+•	Received monthly (15th–16th)
+•	Format: Excel file
+•	Represents previous month rebate data
+Requirements:
+•	Upload and process rebate file
+•	Display rebate values per:
+o	Pharmacy
+o	Volume group
+•	Support custom calculation logic for one specific volume group (internal calculation)
+4. 👥 USER ROLES & ACCESS CONTROL
+The system must support strict role-based access control:
+4.1 Pharmacy Users
+•	Access only their own data
+•	If multiple accounts:
+o	View individual account data
+o	Option to view combined data across accounts
+________________________________________
+4.2 Volume Group Users
+•	Access data for all pharmacies within their group
+________________________________________
+4.3 Allwin Sales Users
+•	Access only pharmacies/accounts they have onboarded
+4.4 Allwin Users
+•	Access all data except admin fee-related data
+________________________________________
+4.5 Allwin Admin Users (2 users)
+•	Full access:
+o	All data
+o	User management
+o	File uploads
+o	Permissions
+o	System configuration
+5. 🔑 CORE FEATURES
+5.1 Dashboard
+•	Display:
+o	Purchase data (MTD)
+o	Category breakdown (Brand/Generic/Rx)
+o	GCR%
+•	Visual charts and summaries
+
+5.2 Account Handling
+•	Support multiple accounts per pharmacy
+•	Features:
+o	Account-level view
+o	Combined account view
+o	Account selector within same login
+5.3 GCR% Tracking & Visualization
+•	Display current GCR%
+•	Show:
+o	GCR calculation logic
+o	Tier thresholds (up to ~20%)
+o	Rebate impact per tier
+•	Visual representation (progress bars / charts)
+5.4 Rebate Module
+•	Display monthly rebates
+•	Support:
+o	Standard vendor-provided data
+o	Custom calculation for specific volume group
+5.5 Data Upload System
+•	Admin upload interface for:
+o	Daily files
+o	Monthly rebate files
+Must include:
+•	File validation (format, missing fields)
+•	Error handling and feedback
+•	Upload logs/history
+5.6 Price Request Form
+•	Available to:
+o	Pharmacy users
+o	Volume group users
+Features:
+•	Form submission
+•	File upload support:
+o	Images
+o	PDFs
+o	Documents
+•	Admin visibility of submissions
+5.7 Admin Dashboard
+•	Grid-based data view
+•	Manage:
+o	Pharmacies
+o	Accounts
+o	Volume groups
+o	User roles & permissions
+•	Upload and manage data files
+
+6. 📊 MASTER DATA MANAGEMENT
+System should support structured input for:
+•	Pharmacy data
+•	Account mappings
+•	Volume groups
+•	Pharmacies under volume groups
+•	Sales onboarding data
+(Note: These are separate from daily/monthly uploaded files)
+7. 🎨 UI/UX REQUIREMENTS
+•	Modern, clean dashboard interface
+•	Easy navigation for non-technical users
+•	Responsive design:
+o	Laptop (primary)
+o	Tablet (required)
+•	Scalable UI for future enhancements
+
+8. ⚙️ TECHNICAL REQUIREMENTS
+Preferred Stack:
+•	Backend: Python (Django or FastAPI)
+•	Frontend: React.js (or equivalent modern framework)
+•	Database: PostgreSQL
+•	Hosting: AWS (EC2, RDS, S3)
+Must Have:
+•	Scalable architecture
+•	API-driven backend
+•	Modular codebase
+•	Secure authentication system
+
+9. 🔐 SECURITY REQUIREMENTS
+•	Role-based access control
+•	Data isolation per user type
+•	Secure file handling
+•	HTTPS encryption
+•	Audit logs for uploads and actions
+________________________________________
+10. 📈 PERFORMANCE EXPECTATIONS
+•	Efficient handling of large Excel datasets
+•	Fast dashboard loading (<3 seconds preferred)
+•	Optimized database queries
+
+11. 🚀 FUTURE SCOPE
+•	Mobile application (iOS & Android)
+•	API integrations with vendor platforms
+•	Automated email ingestion (auto-processing files)
+•	Advanced analytics & forecasting
+•	Notification system (alerts for GCR thresholds, etc.)
+
+12. 🌐 INFRASTRUCTURE NOTE
+•	Domain is already available
+•	SSL certificate is already available
+•	Hosting setup can be:
+o	Managed by vendor OR
+o	Integrated into existing infrastructure
+
+
+
+13. 📦 DELIVERABLES
+Vendor must provide:
+•	Fully functional web application
+•	Source code (Git repository)
+•	Deployment setup
+•	Basic documentation
+•	Post-launch support plan
+14. ⏱️ TIMELINE
+Vendors should provide:
+•	Estimated timeline for MVP
+•	Phase-wise breakdown
+15. 💰 PROPOSAL REQUIREMENTS
+Please include:
+•	Cost estimate (with breakdown)
+•	Timeline
+•	Tech stack confirmation/recommendation
+•	Relevant experience (data-driven platforms preferred)
+•	Team structure
+•	Support & maintenance plan
+16. ⚠️ IMPORTANT CONSIDERATIONS
+•	This is a data-intensive application, not a basic website
+•	Experience with Excel data processing and dashboards is critical
+•	System must be designed for future scalability and flexibility
+•	Business rules (e.g., GCR%, rebates) may evolve over time

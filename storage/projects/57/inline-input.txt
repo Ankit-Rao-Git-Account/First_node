@@ -1,0 +1,1 @@
+i want to create a simple dashboard website for finance with admin portal as well

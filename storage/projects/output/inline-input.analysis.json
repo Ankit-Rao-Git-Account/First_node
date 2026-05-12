@@ -1,0 +1,3273 @@
+{
+  "input": {
+    "source": "C:\\Users\\Ahex_Tech\\OneDrive\\Documents\\FirstNode\\storage\\projects\\10\\inline-input.txt",
+    "sourceType": ".txt",
+    "title": "inline-input.txt",
+    "raw": "WEBSITE DEVELOPMENT REQUIREMENT DOCUMENT\n1. \ud83e\udde0 PROJECT OVERVIEW\nAllwin Rx Buying Group currently supports approximately 400 independent pharmacy members. Each pharmacy operates under a primary vendor relationship and performs daily purchases through vendor platforms.\nWe are seeking to build a new, modern web-based platform to:\n\u2022\tCentralize pharmacy purchase data\n\u2022\tProvide performance visibility (GCR%, rebates, etc.)\n\u2022\tEnable role-based access for different stakeholders\n\u2022\tReplace manual tracking and Excel-based workflows\nThis system will be a data-driven web application (not a static website).\n2. \ud83c\udfaf OBJECTIVE\nThe primary objectives of the platform are:\n\u2022\tProvide daily visibility into pharmacy purchase performance\n\u2022\tTrack and display GCR% (Generic Compliance Ratio)\n\u2022\tHelp pharmacies understand rebate tiers and optimization opportunities\n\u2022\tEnable role-based access for different business users\n\u2022\tCentralize all operational data into a single platform\n3. \ud83d\udcca DATA SOURCES & PROCESSING\n3.1 Daily Purchase Data\n\u2022\tReceived daily at 10 AM via email\n\u2022\tFormat: Excel file\n\u2022\tData type: Month-to-date (MTD) purchase data\n\u2022\tIncludes:\no\tPharmacy accounts\no\tDrug categories (Brand, Generic, Rx, etc.)\no\tPurchase values\no\tGCR%\n\nRequirements:\n\u2022\tAbility to upload and process daily Excel files\n\u2022\tMap data to:\no\tPharmacy\no\tAccount number(s)\n\u2022\tStore and display updated data daily\n3.2 Monthly Rebate Data\n\u2022\tReceived monthly (15th\u201316th)\n\u2022\tFormat: Excel file\n\u2022\tRepresents previous month rebate data\nRequirements:\n\u2022\tUpload and process rebate file\n\u2022\tDisplay rebate values per:\no\tPharmacy\no\tVolume group\n\u2022\tSupport custom calculation logic for one specific volume group (internal calculation)\n4. \ud83d\udc65 USER ROLES & ACCESS CONTROL\nThe system must support strict role-based access control:\n4.1 Pharmacy Users\n\u2022\tAccess only their own data\n\u2022\tIf multiple accounts:\no\tView individual account data\no\tOption to view combined data across accounts\n________________________________________\n4.2 Volume Group Users\n\u2022\tAccess data for all pharmacies within their group\n________________________________________\n4.3 Allwin Sales Users\n\u2022\tAccess only pharmacies/accounts they have onboarded\n4.4 Allwin Users\n\u2022\tAccess all data except admin fee-related data\n________________________________________\n4.5 Allwin Admin Users (2 users)\n\u2022\tFull access:\no\tAll data\no\tUser management\no\tFile uploads\no\tPermissions\no\tSystem configuration\n5. \ud83d\udd11 CORE FEATURES\n5.1 Dashboard\n\u2022\tDisplay:\no\tPurchase data (MTD)\no\tCategory breakdown (Brand/Generic/Rx)\no\tGCR%\n\u2022\tVisual charts and summaries\n\n5.2 Account Handling\n\u2022\tSupport multiple accounts per pharmacy\n\u2022\tFeatures:\no\tAccount-level view\no\tCombined account view\no\tAccount selector within same login\n5.3 GCR% Tracking & Visualization\n\u2022\tDisplay current GCR%\n\u2022\tShow:\no\tGCR calculation logic\no\tTier thresholds (up to ~20%)\no\tRebate impact per tier\n\u2022\tVisual representation (progress bars / charts)\n5.4 Rebate Module\n\u2022\tDisplay monthly rebates\n\u2022\tSupport:\no\tStandard vendor-provided data\no\tCustom calculation for specific volume group\n5.5 Data Upload System\n\u2022\tAdmin upload interface for:\no\tDaily files\no\tMonthly rebate files\nMust include:\n\u2022\tFile validation (format, missing fields)\n\u2022\tError handling and feedback\n\u2022\tUpload logs/history\n5.6 Price Request Form\n\u2022\tAvailable to:\no\tPharmacy users\no\tVolume group users\nFeatures:\n\u2022\tForm submission\n\u2022\tFile upload support:\no\tImages\no\tPDFs\no\tDocuments\n\u2022\tAdmin visibility of submissions\n5.7 Admin Dashboard\n\u2022\tGrid-based data view\n\u2022\tManage:\no\tPharmacies\no\tAccounts\no\tVolume groups\no\tUser roles & permissions\n\u2022\tUpload and manage data files\n\n6. \ud83d\udcca MASTER DATA MANAGEMENT\nSystem should support structured input for:\n\u2022\tPharmacy data\n\u2022\tAccount mappings\n\u2022\tVolume groups\n\u2022\tPharmacies under volume groups\n\u2022\tSales onboarding data\n(Note: These are separate from daily/monthly uploaded files)\n7. \ud83c\udfa8 UI/UX REQUIREMENTS\n\u2022\tModern, clean dashboard interface\n\u2022\tEasy navigation for non-technical users\n\u2022\tResponsive design:\no\tLaptop (primary)\no\tTablet (required)\n\u2022\tScalable UI for future enhancements\n\n8. \u2699\ufe0f TECHNICAL REQUIREMENTS\nPreferred Stack:\n\u2022\tBackend: Python (Django or FastAPI)\n\u2022\tFrontend: React.js (or equivalent modern framework)\n\u2022\tDatabase: PostgreSQL\n\u2022\tHosting: AWS (EC2, RDS, S3)\nMust Have:\n\u2022\tScalable architecture\n\u2022\tAPI-driven backend\n\u2022\tModular codebase\n\u2022\tSecure authentication system\n\n9. \ud83d\udd10 SECURITY REQUIREMENTS\n\u2022\tRole-based access control\n\u2022\tData isolation per user type\n\u2022\tSecure file handling\n\u2022\tHTTPS encryption\n\u2022\tAudit logs for uploads and actions\n________________________________________\n10. \ud83d\udcc8 PERFORMANCE EXPECTATIONS\n\u2022\tEfficient handling of large Excel datasets\n\u2022\tFast dashboard loading (<3 seconds preferred)\n\u2022\tOptimized database queries\n\n11. \ud83d\ude80 FUTURE SCOPE\n\u2022\tMobile application (iOS & Android)\n\u2022\tAPI integrations with vendor platforms\n\u2022\tAutomated email ingestion (auto-processing files)\n\u2022\tAdvanced analytics & forecasting\n\u2022\tNotification system (alerts for GCR thresholds, etc.)\n\n12. \ud83c\udf10 INFRASTRUCTURE NOTE\n\u2022\tDomain is already available\n\u2022\tSSL certificate is already available\n\u2022\tHosting setup can be:\no\tManaged by vendor OR\no\tIntegrated into existing infrastructure\n\n\n\n13. \ud83d\udce6 DELIVERABLES\nVendor must provide:\n\u2022\tFully functional web application\n\u2022\tSource code (Git repository)\n\u2022\tDeployment setup\n\u2022\tBasic documentation\n\u2022\tPost-launch support plan\n14. \u23f1\ufe0f TIMELINE\nVendors should provide:\n\u2022\tEstimated timeline for MVP\n\u2022\tPhase-wise breakdown\n15. \ud83d\udcb0 PROPOSAL REQUIREMENTS\nPlease include:\n\u2022\tCost estimate (with breakdown)\n\u2022\tTimeline\n\u2022\tTech stack confirmation/recommendation\n\u2022\tRelevant experience (data-driven platforms preferred)\n\u2022\tTeam structure\n\u2022\tSupport & maintenance plan\n16. \u26a0\ufe0f IMPORTANT CONSIDERATIONS\n\u2022\tThis is a data-intensive application, not a basic website\n\u2022\tExperience with Excel data processing and dashboards is critical\n\u2022\tSystem must be designed for future scalability and flexibility\n\u2022\tBusiness rules (e.g., GCR%, rebates) may evolve over time",
+    "lines": [
+      "\ud83e\udde0 PROJECT OVERVIEW\nAllwin Rx Buying Group currently supports approximately 400 independent pharmacy members.",
+      "We are seeking to build a new, modern web-based platform to:\n\u2022\tCentralize pharmacy purchase data\n\u2022\tProvide performance visibility (GCR%, rebates, etc.)",
+      "\u2022\tEnable role-based access for different stakeholders\n\u2022\tReplace manual tracking and Excel-based workflows\nThis system will be a data-driven web application (not a static website).",
+      "\ud83c\udfaf OBJECTIVE\nThe primary objectives of the platform are:\n\u2022\tProvide daily visibility into pharmacy purchase performance\n\u2022\tTrack and display GCR% (Generic Compliance Ratio)\n\u2022\tHelp pharmacies understand rebate tiers and optimization opportunities\n\u2022\tEnable role-based access for different business users\n\u2022\tCentralize all operational data into a single platform\n3.",
+      "o\tPurchase values\no\tGCR%\n\nRequirements:\n\u2022\tAbility to upload and process daily Excel files\n\u2022\tMap data to:\no\tPharmacy\no\tAccount number(s)\n\u2022\tStore and display updated data daily\n3.2 Monthly Rebate Data\n\u2022\tReceived monthly (15th\u201316th)\n\u2022\tFormat: Excel file\n\u2022\tRepresents previous month rebate data\nRequirements:\n\u2022\tUpload and process rebate file\n\u2022\tDisplay rebate values per:\no\tPharmacy\no\tVolume group\n\u2022\tSupport custom calculation logic for one specific volume group (internal calculation)\n4.",
+      "\ud83d\udc65 USER ROLES & ACCESS CONTROL\nThe system must support strict role-based access control:\n4.1 Pharmacy Users\n\u2022\tAccess only their own data\n\u2022\tIf multiple accounts:\no\tView individual account data\no\tOption to view combined data across accounts\n________________________________________\n4.2 Volume Group Users\n\u2022\tAccess data for all pharmacies within their group\n________________________________________\n4.3 Allwin Sales Users\n\u2022\tAccess only pharmacies/accounts they have onboarded\n4.4 Allwin Users\n\u2022\tAccess all data except admin fee-related data\n________________________________________\n4.5 Allwin Admin Users (2 users)\n\u2022\tFull access:\no\tAll data\no\tUser management\no\tFile uploads\no\tPermissions\no\tSystem configuration\n5.",
+      "\ud83d\udd11 CORE FEATURES\n5.1 Dashboard\n\u2022\tDisplay:\no\tPurchase data (MTD)\no\tCategory breakdown (Brand/Generic/Rx)\no\tGCR%\n\u2022\tVisual charts and summaries\n\n5.2 Account Handling\n\u2022\tSupport multiple accounts per pharmacy\n\u2022\tFeatures:\no\tAccount-level view\no\tCombined account view\no\tAccount selector within same login\n5.3 GCR% Tracking & Visualization\n\u2022\tDisplay current GCR%\n\u2022\tShow:\no\tGCR calculation logic\no\tTier thresholds (up to ~20%)\no\tRebate impact per tier\n\u2022\tVisual representation (progress bars / charts)\n5.4 Rebate Module\n\u2022\tDisplay monthly rebates\n\u2022\tSupport:\no\tStandard vendor-provided data\no\tCustom calculation for specific volume group\n5.5 Data Upload System\n\u2022\tAdmin upload interface for:\no\tDaily files\no\tMonthly rebate files\nMust include:\n\u2022\tFile validation (format, missing fields)\n\u2022\tError handling and feedback\n\u2022\tUpload logs/history\n5.6 Price Request Form\n\u2022\tAvailable to:\no\tPharmacy users\no\tVolume group users\nFeatures:\n\u2022\tForm submission\n\u2022\tFile upload support:\no\tImages\no\tPDFs\no\tDocuments\n\u2022\tAdmin visibility of submissions\n5.7 Admin Dashboard\n\u2022\tGrid-based data view\n\u2022\tManage:\no\tPharmacies\no\tAccounts\no\tVolume groups\no\tUser roles & permissions\n\u2022\tUpload and manage data files\n\n6.",
+      "\ud83d\udcca MASTER DATA MANAGEMENT\nSystem should support structured input for:\n\u2022\tPharmacy data\n\u2022\tAccount mappings\n\u2022\tVolume groups\n\u2022\tPharmacies under volume groups\n\u2022\tSales onboarding data\n(Note: These are separate from daily/monthly uploaded files)\n7.",
+      "\u2699\ufe0f TECHNICAL REQUIREMENTS\nPreferred Stack:\n\u2022\tBackend: Python (Django or FastAPI)\n\u2022\tFrontend: React.js (or equivalent modern framework)\n\u2022\tDatabase: PostgreSQL\n\u2022\tHosting: AWS (EC2, RDS, S3)\nMust Have:\n\u2022\tScalable architecture\n\u2022\tAPI-driven backend\n\u2022\tModular codebase\n\u2022\tSecure authentication system\n\n9.",
+      "\ud83d\udce6 DELIVERABLES\nVendor must provide:\n\u2022\tFully functional web application\n\u2022\tSource code (Git repository)\n\u2022\tDeployment setup\n\u2022\tBasic documentation\n\u2022\tPost-launch support plan\n14.",
+      "\u23f1\ufe0f TIMELINE\nVendors should provide:\n\u2022\tEstimated timeline for MVP\n\u2022\tPhase-wise breakdown\n15.",
+      "\ud83d\udcb0 PROPOSAL REQUIREMENTS\nPlease include:\n\u2022\tCost estimate (with breakdown)\n\u2022\tTimeline\n\u2022\tTech stack confirmation/recommendation\n\u2022\tRelevant experience (data-driven platforms preferred)\n\u2022\tTeam structure\n\u2022\tSupport & maintenance plan\n16.",
+      "\u26a0\ufe0f IMPORTANT CONSIDERATIONS\n\u2022\tThis is a data-intensive application, not a basic website\n\u2022\tExperience with Excel data processing and dashboards is critical\n\u2022\tSystem must be designed for future scalability and flexibility\n\u2022\tBusiness rules (e.g., GCR%, rebates) may evolve over time"
+    ],
+    "nlp": {
+      "sentenceCount": 23,
+      "candidateRequirementCount": 13,
+      "candidateRequirements": [
+        {
+          "statement": "\ud83e\udde0 PROJECT OVERVIEW\nAllwin Rx Buying Group currently supports approximately 400 independent pharmacy members.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "support"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "all"
+          ]
+        },
+        {
+          "statement": "We are seeking to build a new, modern web-based platform to:\n\u2022\tCentralize pharmacy purchase data\n\u2022\tProvide performance visibility (GCR%, rebates, etc.)",
+          "requirementTypeHint": "non-functional",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [
+            "performance"
+          ],
+          "ambiguitySignals": [
+            "etc"
+          ]
+        },
+        {
+          "statement": "\u2022\tEnable role-based access for different stakeholders\n\u2022\tReplace manual tracking and Excel-based workflows\nThis system will be a data-driven web application (not a static website).",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "\ud83c\udfaf OBJECTIVE\nThe primary objectives of the platform are:\n\u2022\tProvide daily visibility into pharmacy purchase performance\n\u2022\tTrack and display GCR% (Generic Compliance Ratio)\n\u2022\tHelp pharmacies understand rebate tiers and optimization opportunities\n\u2022\tEnable role-based access for different business users\n\u2022\tCentralize all operational data into a single platform\n3.",
+          "requirementTypeHint": "non-functional",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [
+            "performance",
+            "compliance"
+          ],
+          "ambiguitySignals": [
+            "all"
+          ]
+        },
+        {
+          "statement": "o\tPurchase values\no\tGCR%\n\nRequirements:\n\u2022\tAbility to upload and process daily Excel files\n\u2022\tMap data to:\no\tPharmacy\no\tAccount number(s)\n\u2022\tStore and display updated data daily\n3.2 Monthly Rebate Data\n\u2022\tReceived monthly (15th\u201316th)\n\u2022\tFormat: Excel file\n\u2022\tRepresents previous month rebate data\nRequirements:\n\u2022\tUpload and process rebate file\n\u2022\tDisplay rebate values per:\no\tPharmacy\no\tVolume group\n\u2022\tSupport custom calculation logic for one specific volume group (internal calculation)\n4.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "support",
+            "upload"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "\ud83d\udc65 USER ROLES & ACCESS CONTROL\nThe system must support strict role-based access control:\n4.1 Pharmacy Users\n\u2022\tAccess only their own data\n\u2022\tIf multiple accounts:\no\tView individual account data\no\tOption to view combined data across accounts\n________________________________________\n4.2 Volume Group Users\n\u2022\tAccess data for all pharmacies within their group\n________________________________________\n4.3 Allwin Sales Users\n\u2022\tAccess only pharmacies/accounts they have onboarded\n4.4 Allwin Users\n\u2022\tAccess all data except admin fee-related data\n________________________________________\n4.5 Allwin Admin Users (2 users)\n\u2022\tFull access:\no\tAll data\no\tUser management\no\tFile uploads\no\tPermissions\no\tSystem configuration\n5.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "support",
+            "upload"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "all"
+          ]
+        },
+        {
+          "statement": "\ud83d\udd11 CORE FEATURES\n5.1 Dashboard\n\u2022\tDisplay:\no\tPurchase data (MTD)\no\tCategory breakdown (Brand/Generic/Rx)\no\tGCR%\n\u2022\tVisual charts and summaries\n\n5.2 Account Handling\n\u2022\tSupport multiple accounts per pharmacy\n\u2022\tFeatures:\no\tAccount-level view\no\tCombined account view\no\tAccount selector within same login\n5.3 GCR% Tracking & Visualization\n\u2022\tDisplay current GCR%\n\u2022\tShow:\no\tGCR calculation logic\no\tTier thresholds (up to ~20%)\no\tRebate impact per tier\n\u2022\tVisual representation (progress bars / charts)\n5.4 Rebate Module\n\u2022\tDisplay monthly rebates\n\u2022\tSupport:\no\tStandard vendor-provided data\no\tCustom calculation for specific volume group\n5.5 Data Upload System\n\u2022\tAdmin upload interface for:\no\tDaily files\no\tMonthly rebate files\nMust include:\n\u2022\tFile validation (format, missing fields)\n\u2022\tError handling and feedback\n\u2022\tUpload logs/history\n5.6 Price Request Form\n\u2022\tAvailable to:\no\tPharmacy users\no\tVolume group users\nFeatures:\n\u2022\tForm submission\n\u2022\tFile upload support:\no\tImages\no\tPDFs\no\tDocuments\n\u2022\tAdmin visibility of submissions\n5.7 Admin Dashboard\n\u2022\tGrid-based data view\n\u2022\tManage:\no\tPharmacies\no\tAccounts\no\tVolume groups\no\tUser roles & permissions\n\u2022\tUpload and manage data files\n\n6.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "support",
+            "login",
+            "dashboard",
+            "upload"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "\ud83d\udcca MASTER DATA MANAGEMENT\nSystem should support structured input for:\n\u2022\tPharmacy data\n\u2022\tAccount mappings\n\u2022\tVolume groups\n\u2022\tPharmacies under volume groups\n\u2022\tSales onboarding data\n(Note: These are separate from daily/monthly uploaded files)\n7.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "support",
+            "upload"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "\u2699\ufe0f TECHNICAL REQUIREMENTS\nPreferred Stack:\n\u2022\tBackend: Python (Django or FastAPI)\n\u2022\tFrontend: React.js (or equivalent modern framework)\n\u2022\tDatabase: PostgreSQL\n\u2022\tHosting: AWS (EC2, RDS, S3)\nMust Have:\n\u2022\tScalable architecture\n\u2022\tAPI-driven backend\n\u2022\tModular codebase\n\u2022\tSecure authentication system\n\n9.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "fast",
+            "scalable"
+          ]
+        },
+        {
+          "statement": "\ud83d\udce6 DELIVERABLES\nVendor must provide:\n\u2022\tFully functional web application\n\u2022\tSource code (Git repository)\n\u2022\tDeployment setup\n\u2022\tBasic documentation\n\u2022\tPost-launch support plan\n14.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "support"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "\u23f1\ufe0f TIMELINE\nVendors should provide:\n\u2022\tEstimated timeline for MVP\n\u2022\tPhase-wise breakdown\n15.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "estimate"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "\ud83d\udcb0 PROPOSAL REQUIREMENTS\nPlease include:\n\u2022\tCost estimate (with breakdown)\n\u2022\tTimeline\n\u2022\tTech stack confirmation/recommendation\n\u2022\tRelevant experience (data-driven platforms preferred)\n\u2022\tTeam structure\n\u2022\tSupport & maintenance plan\n16.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "support",
+            "estimate"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "\u26a0\ufe0f IMPORTANT CONSIDERATIONS\n\u2022\tThis is a data-intensive application, not a basic website\n\u2022\tExperience with Excel data processing and dashboards is critical\n\u2022\tSystem must be designed for future scalability and flexibility\n\u2022\tBusiness rules (e.g., GCR%, rebates) may evolve over time",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "dashboard"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "future"
+          ]
+        }
+      ],
+      "sentenceSignals": [
+        {
+          "sentence": "WEBSITE DEVELOPMENT REQUIREMENT DOCUMENT\n1.",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "\ud83e\udde0 PROJECT OVERVIEW\nAllwin Rx Buying Group currently supports approximately 400 independent pharmacy members.",
+          "functionalSignals": [
+            "support"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "all"
+          ]
+        },
+        {
+          "sentence": "Each pharmacy operates under a primary vendor relationship and performs daily purchases through vendor platforms.",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "We are seeking to build a new, modern web-based platform to:\n\u2022\tCentralize pharmacy purchase data\n\u2022\tProvide performance visibility (GCR%, rebates, etc.)",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [
+            "performance"
+          ],
+          "ambiguitySignals": [
+            "etc"
+          ]
+        },
+        {
+          "sentence": "\u2022\tEnable role-based access for different stakeholders\n\u2022\tReplace manual tracking and Excel-based workflows\nThis system will be a data-driven web application (not a static website).",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "2.",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "\ud83c\udfaf OBJECTIVE\nThe primary objectives of the platform are:\n\u2022\tProvide daily visibility into pharmacy purchase performance\n\u2022\tTrack and display GCR% (Generic Compliance Ratio)\n\u2022\tHelp pharmacies understand rebate tiers and optimization opportunities\n\u2022\tEnable role-based access for different business users\n\u2022\tCentralize all operational data into a single platform\n3.",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [
+            "performance",
+            "compliance"
+          ],
+          "ambiguitySignals": [
+            "all"
+          ]
+        },
+        {
+          "sentence": "\ud83d\udcca DATA SOURCES & PROCESSING\n3.1 Daily Purchase Data\n\u2022\tReceived daily at 10 AM via email\n\u2022\tFormat: Excel file\n\u2022\tData type: Month-to-date (MTD) purchase data\n\u2022\tIncludes:\no\tPharmacy accounts\no\tDrug categories (Brand, Generic, Rx, etc.)",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "etc"
+          ]
+        },
+        {
+          "sentence": "o\tPurchase values\no\tGCR%\n\nRequirements:\n\u2022\tAbility to upload and process daily Excel files\n\u2022\tMap data to:\no\tPharmacy\no\tAccount number(s)\n\u2022\tStore and display updated data daily\n3.2 Monthly Rebate Data\n\u2022\tReceived monthly (15th\u201316th)\n\u2022\tFormat: Excel file\n\u2022\tRepresents previous month rebate data\nRequirements:\n\u2022\tUpload and process rebate file\n\u2022\tDisplay rebate values per:\no\tPharmacy\no\tVolume group\n\u2022\tSupport custom calculation logic for one specific volume group (internal calculation)\n4.",
+          "functionalSignals": [
+            "support",
+            "upload"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "\ud83d\udc65 USER ROLES & ACCESS CONTROL\nThe system must support strict role-based access control:\n4.1 Pharmacy Users\n\u2022\tAccess only their own data\n\u2022\tIf multiple accounts:\no\tView individual account data\no\tOption to view combined data across accounts\n________________________________________\n4.2 Volume Group Users\n\u2022\tAccess data for all pharmacies within their group\n________________________________________\n4.3 Allwin Sales Users\n\u2022\tAccess only pharmacies/accounts they have onboarded\n4.4 Allwin Users\n\u2022\tAccess all data except admin fee-related data\n________________________________________\n4.5 Allwin Admin Users (2 users)\n\u2022\tFull access:\no\tAll data\no\tUser management\no\tFile uploads\no\tPermissions\no\tSystem configuration\n5.",
+          "functionalSignals": [
+            "support",
+            "upload"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "all"
+          ]
+        },
+        {
+          "sentence": "\ud83d\udd11 CORE FEATURES\n5.1 Dashboard\n\u2022\tDisplay:\no\tPurchase data (MTD)\no\tCategory breakdown (Brand/Generic/Rx)\no\tGCR%\n\u2022\tVisual charts and summaries\n\n5.2 Account Handling\n\u2022\tSupport multiple accounts per pharmacy\n\u2022\tFeatures:\no\tAccount-level view\no\tCombined account view\no\tAccount selector within same login\n5.3 GCR% Tracking & Visualization\n\u2022\tDisplay current GCR%\n\u2022\tShow:\no\tGCR calculation logic\no\tTier thresholds (up to ~20%)\no\tRebate impact per tier\n\u2022\tVisual representation (progress bars / charts)\n5.4 Rebate Module\n\u2022\tDisplay monthly rebates\n\u2022\tSupport:\no\tStandard vendor-provided data\no\tCustom calculation for specific volume group\n5.5 Data Upload System\n\u2022\tAdmin upload interface for:\no\tDaily files\no\tMonthly rebate files\nMust include:\n\u2022\tFile validation (format, missing fields)\n\u2022\tError handling and feedback\n\u2022\tUpload logs/history\n5.6 Price Request Form\n\u2022\tAvailable to:\no\tPharmacy users\no\tVolume group users\nFeatures:\n\u2022\tForm submission\n\u2022\tFile upload support:\no\tImages\no\tPDFs\no\tDocuments\n\u2022\tAdmin visibility of submissions\n5.7 Admin Dashboard\n\u2022\tGrid-based data view\n\u2022\tManage:\no\tPharmacies\no\tAccounts\no\tVolume groups\no\tUser roles & permissions\n\u2022\tUpload and manage data files\n\n6.",
+          "functionalSignals": [
+            "support",
+            "login",
+            "dashboard",
+            "upload"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "\ud83d\udcca MASTER DATA MANAGEMENT\nSystem should support structured input for:\n\u2022\tPharmacy data\n\u2022\tAccount mappings\n\u2022\tVolume groups\n\u2022\tPharmacies under volume groups\n\u2022\tSales onboarding data\n(Note: These are separate from daily/monthly uploaded files)\n7.",
+          "functionalSignals": [
+            "support",
+            "upload"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "\ud83c\udfa8 UI/UX REQUIREMENTS\n\u2022\tModern, clean dashboard interface\n\u2022\tEasy navigation for non-technical users\n\u2022\tResponsive design:\no\tLaptop (primary)\no\tTablet (required)\n\u2022\tScalable UI for future enhancements\n\n8.",
+          "functionalSignals": [
+            "dashboard"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "future",
+            "scalable"
+          ]
+        },
+        {
+          "sentence": "\u2699\ufe0f TECHNICAL REQUIREMENTS\nPreferred Stack:\n\u2022\tBackend: Python (Django or FastAPI)\n\u2022\tFrontend: React.js (or equivalent modern framework)\n\u2022\tDatabase: PostgreSQL\n\u2022\tHosting: AWS (EC2, RDS, S3)\nMust Have:\n\u2022\tScalable architecture\n\u2022\tAPI-driven backend\n\u2022\tModular codebase\n\u2022\tSecure authentication system\n\n9.",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "fast",
+            "scalable"
+          ]
+        },
+        {
+          "sentence": "\ud83d\udd10 SECURITY REQUIREMENTS\n\u2022\tRole-based access control\n\u2022\tData isolation per user type\n\u2022\tSecure file handling\n\u2022\tHTTPS encryption\n\u2022\tAudit logs for uploads and actions\n________________________________________\n10.",
+          "functionalSignals": [
+            "upload"
+          ],
+          "nonFunctionalSignals": [
+            "security",
+            "audit",
+            "encryption"
+          ],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "\ud83d\udcc8 PERFORMANCE EXPECTATIONS\n\u2022\tEfficient handling of large Excel datasets\n\u2022\tFast dashboard loading (<3 seconds preferred)\n\u2022\tOptimized database queries\n\n11.",
+          "functionalSignals": [
+            "dashboard"
+          ],
+          "nonFunctionalSignals": [
+            "performance"
+          ],
+          "ambiguitySignals": [
+            "fast"
+          ]
+        },
+        {
+          "sentence": "\ud83d\ude80 FUTURE SCOPE\n\u2022\tMobile application (iOS & Android)\n\u2022\tAPI integrations with vendor platforms\n\u2022\tAutomated email ingestion (auto-processing files)\n\u2022\tAdvanced analytics & forecasting\n\u2022\tNotification system (alerts for GCR thresholds, etc.)",
+          "functionalSignals": [
+            "ingest"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "etc",
+            "future"
+          ]
+        },
+        {
+          "sentence": "12.",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "\ud83c\udf10 INFRASTRUCTURE NOTE\n\u2022\tDomain is already available\n\u2022\tSSL certificate is already available\n\u2022\tHosting setup can be:\no\tManaged by vendor OR\no\tIntegrated into existing infrastructure\n\n\n\n13.",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "\ud83d\udce6 DELIVERABLES\nVendor must provide:\n\u2022\tFully functional web application\n\u2022\tSource code (Git repository)\n\u2022\tDeployment setup\n\u2022\tBasic documentation\n\u2022\tPost-launch support plan\n14.",
+          "functionalSignals": [
+            "support"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "\u23f1\ufe0f TIMELINE\nVendors should provide:\n\u2022\tEstimated timeline for MVP\n\u2022\tPhase-wise breakdown\n15.",
+          "functionalSignals": [
+            "estimate"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "\ud83d\udcb0 PROPOSAL REQUIREMENTS\nPlease include:\n\u2022\tCost estimate (with breakdown)\n\u2022\tTimeline\n\u2022\tTech stack confirmation/recommendation\n\u2022\tRelevant experience (data-driven platforms preferred)\n\u2022\tTeam structure\n\u2022\tSupport & maintenance plan\n16.",
+          "functionalSignals": [
+            "support",
+            "estimate"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "\u26a0\ufe0f IMPORTANT CONSIDERATIONS\n\u2022\tThis is a data-intensive application, not a basic website\n\u2022\tExperience with Excel data processing and dashboards is critical\n\u2022\tSystem must be designed for future scalability and flexibility\n\u2022\tBusiness rules (e.g., GCR%, rebates) may evolve over time",
+          "functionalSignals": [
+            "dashboard"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "future"
+          ]
+        }
+      ],
+      "ambiguitySignals": [
+        "All",
+        "FUTURE",
+        "Fast",
+        "Scalable",
+        "all",
+        "etc",
+        "fast",
+        "future",
+        "scalable"
+      ],
+      "domainSignals": [
+        "api",
+        "authentication",
+        "dashboard",
+        "email",
+        "estimate",
+        "timeline"
+      ],
+      "functionalSignals": [
+        "dashboard",
+        "estimate",
+        "ingest",
+        "login",
+        "support",
+        "upload"
+      ],
+      "nonFunctionalSignals": [
+        "audit",
+        "compliance",
+        "encryption",
+        "performance",
+        "security"
+      ],
+      "used": true,
+      "pipeline": "spacy-blank-en-sentencizer"
+    }
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "Centralize pharmacy purchase data into a single platform.",
+      "type": "functional",
+      "category": "core-platform",
+      "module": "Data Consolidation",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 3,
+      "estimatedHours": 16,
+      "estimatedPersonWeeks": 0.4,
+      "estimateFactors": {
+        "baseStoryPoints": 2,
+        "categoryMultiplier": 1.1,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-002",
+      "statement": "Provide performance visibility for pharmacy purchases, including GCR% and rebates.",
+      "type": "non-functional",
+      "category": "reporting",
+      "module": "Performance Reporting",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 4,
+      "estimatedHours": 23,
+      "estimatedPersonWeeks": 0.57,
+      "estimateFactors": {
+        "baseStoryPoints": 3,
+        "categoryMultiplier": 1.05,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-003",
+      "statement": "Enable role-based access control for all user roles.",
+      "type": "functional",
+      "category": "security",
+      "module": "RBAC",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 3,
+      "estimatedHours": 17,
+      "estimatedPersonWeeks": 0.42,
+      "estimateFactors": {
+        "baseStoryPoints": 2,
+        "categoryMultiplier": 1.2,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-004",
+      "statement": "Replace manual tracking and Excel-based workflows with the platform.",
+      "type": "functional",
+      "category": "core-platform",
+      "module": "Workflow Automation",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 5,
+      "estimatedHours": 32,
+      "estimatedPersonWeeks": 0.8,
+      "estimateFactors": {
+        "baseStoryPoints": 4,
+        "categoryMultiplier": 1.1,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-005",
+      "statement": "Daily dashboard visibility of purchase performance with GCR% and category breakdown.",
+      "type": "functional",
+      "category": "ui",
+      "module": "Dashboard",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 6,
+      "estimatedHours": 36,
+      "estimatedPersonWeeks": 0.9,
+      "estimateFactors": {
+        "baseStoryPoints": 5,
+        "categoryMultiplier": 1.0,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-006",
+      "statement": "Support multiple accounts per pharmacy and provide account-level and combined views.",
+      "type": "functional",
+      "category": "ui",
+      "module": "Accounts",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 4,
+      "estimatedHours": 22,
+      "estimatedPersonWeeks": 0.55,
+      "estimateFactors": {
+        "baseStoryPoints": 3,
+        "categoryMultiplier": 1.0,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-007",
+      "statement": "GCR% tracking: display current GCR%, calculation logic, tier thresholds, and rebate impact; provide visual charts.",
+      "type": "functional",
+      "category": "reporting",
+      "module": "GCR & Rebates",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 2,
+      "estimatedHours": 15,
+      "estimatedPersonWeeks": 0.38,
+      "estimateFactors": {
+        "baseStoryPoints": 2,
+        "categoryMultiplier": 1.05,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-008",
+      "statement": "Rebate module to display monthly rebates and support a custom calculation for a volume group.",
+      "type": "functional",
+      "category": "reporting",
+      "module": "Rebates",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 2,
+      "estimatedHours": 15,
+      "estimatedPersonWeeks": 0.38,
+      "estimateFactors": {
+        "baseStoryPoints": 2,
+        "categoryMultiplier": 1.05,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-009",
+      "statement": "Data Upload System: admin interface to upload daily and monthly files with validation, error handling, and logs.",
+      "type": "functional",
+      "category": "core-platform",
+      "module": "Data Ingestion",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 7,
+      "estimatedHours": 40,
+      "estimatedPersonWeeks": 1.0,
+      "estimateFactors": {
+        "baseStoryPoints": 5,
+        "categoryMultiplier": 1.1,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-010",
+      "statement": "Price Request Form: allow file-supported submissions for pharmacists and volume-group users with admin visibility.",
+      "type": "functional",
+      "category": "ui",
+      "module": "Pricing & Submissions",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 2,
+      "estimatedHours": 14,
+      "estimatedPersonWeeks": 0.35,
+      "estimateFactors": {
+        "baseStoryPoints": 2,
+        "categoryMultiplier": 1.0,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-011",
+      "statement": "Admin Dashboard to manage Pharmacies, Accounts, Volume Groups, and user roles/permissions; upload data files.",
+      "type": "functional",
+      "category": "core-platform",
+      "module": "Admin",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 3,
+      "estimatedHours": 16,
+      "estimatedPersonWeeks": 0.4,
+      "estimateFactors": {
+        "baseStoryPoints": 2,
+        "categoryMultiplier": 1.1,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-012",
+      "statement": "Master Data Management: structured input for Pharmacy data, account mappings, volume groups, and sales onboarding data.",
+      "type": "functional",
+      "category": "core-platform",
+      "module": "Master Data",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 3,
+      "estimatedHours": 16,
+      "estimatedPersonWeeks": 0.4,
+      "estimateFactors": {
+        "baseStoryPoints": 2,
+        "categoryMultiplier": 1.1,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-013",
+      "statement": "Tech stack: backend Python (Django or FastAPI), frontend React, database PostgreSQL, hosting AWS.",
+      "type": "functional",
+      "category": "core-platform",
+      "module": "Tech Stack",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 5,
+      "estimatedHours": 32,
+      "estimatedPersonWeeks": 0.8,
+      "estimateFactors": {
+        "baseStoryPoints": 4,
+        "categoryMultiplier": 1.1,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-014",
+      "statement": "Must-have: scalable architecture.",
+      "type": "non-functional",
+      "category": "performance",
+      "module": "Architecture",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 4,
+      "estimatedHours": 25,
+      "estimatedPersonWeeks": 0.62,
+      "estimateFactors": {
+        "baseStoryPoints": 3,
+        "categoryMultiplier": 1.15,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-015",
+      "statement": "Must-have: API-driven backend.",
+      "type": "functional",
+      "category": "core-platform",
+      "module": "Backend",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 5,
+      "estimatedHours": 32,
+      "estimatedPersonWeeks": 0.8,
+      "estimateFactors": {
+        "baseStoryPoints": 4,
+        "categoryMultiplier": 1.1,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-016",
+      "statement": "Must-have: modular codebase.",
+      "type": "functional",
+      "category": "core-platform",
+      "module": "Codebase",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 3,
+      "estimatedHours": 16,
+      "estimatedPersonWeeks": 0.4,
+      "estimateFactors": {
+        "baseStoryPoints": 2,
+        "categoryMultiplier": 1.1,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-017",
+      "statement": "Must-have: secure authentication system.",
+      "type": "functional",
+      "category": "security",
+      "module": "Authentication",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 3,
+      "estimatedHours": 17,
+      "estimatedPersonWeeks": 0.42,
+      "estimateFactors": {
+        "baseStoryPoints": 2,
+        "categoryMultiplier": 1.2,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-018",
+      "statement": "Deliverables: fully functional web app, source code, deployment setup, basic documentation, and post-launch support plan.",
+      "type": "functional",
+      "category": "core-platform",
+      "module": "Delivery",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 4,
+      "estimatedHours": 24,
+      "estimatedPersonWeeks": 0.6,
+      "estimateFactors": {
+        "baseStoryPoints": 3,
+        "categoryMultiplier": 1.1,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-019",
+      "statement": "Timeline: provide estimated MVP timeline and phase-wise breakdown.",
+      "type": "functional",
+      "category": "core-platform",
+      "module": "Timeline",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 7,
+      "estimatedHours": 40,
+      "estimatedPersonWeeks": 1.0,
+      "estimateFactors": {
+        "baseStoryPoints": 5,
+        "categoryMultiplier": 1.1,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-020",
+      "statement": "Proposal: include cost estimate, timeline, tech stack confirmation, experience, team structure, and support plan.",
+      "type": "functional",
+      "category": "core-platform",
+      "module": "Proposal",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 7,
+      "estimatedHours": 40,
+      "estimatedPersonWeeks": 1.0,
+      "estimateFactors": {
+        "baseStoryPoints": 5,
+        "categoryMultiplier": 1.1,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-021",
+      "statement": "Future integrations: API integrations with vendor platforms.",
+      "type": "functional",
+      "category": "integrations",
+      "module": "Future Integrations",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 9,
+      "estimatedHours": 54,
+      "estimatedPersonWeeks": 1.35,
+      "estimateFactors": {
+        "baseStoryPoints": 6,
+        "categoryMultiplier": 1.25,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-022",
+      "statement": "Future data ingestion: automated email ingestion for auto-processing files.",
+      "type": "functional",
+      "category": "integrations",
+      "module": "Data Ingestion",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 8,
+      "estimatedHours": 45,
+      "estimatedPersonWeeks": 1.12,
+      "estimateFactors": {
+        "baseStoryPoints": 5,
+        "categoryMultiplier": 1.25,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-023",
+      "statement": "Future analytics: advanced analytics and forecasting.",
+      "type": "functional",
+      "category": "ai",
+      "module": "Analytics",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 3,
+      "estimatedHours": 19,
+      "estimatedPersonWeeks": 0.47,
+      "estimateFactors": {
+        "baseStoryPoints": 2,
+        "categoryMultiplier": 1.3,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-024",
+      "statement": "Future notifications: alert system for GCR threshold alerts.",
+      "type": "functional",
+      "category": "reporting",
+      "module": "Alerts/Notifications",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 2,
+      "estimatedHours": 15,
+      "estimatedPersonWeeks": 0.38,
+      "estimateFactors": {
+        "baseStoryPoints": 2,
+        "categoryMultiplier": 1.05,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-025",
+      "statement": "Security requirement: data isolation per user type.",
+      "type": "non-functional",
+      "category": "security",
+      "module": "Data Isolation",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 7,
+      "estimatedHours": 43,
+      "estimatedPersonWeeks": 1.07,
+      "estimateFactors": {
+        "baseStoryPoints": 5,
+        "categoryMultiplier": 1.2,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-026",
+      "statement": "Security requirement: HTTPS encryption for data in transit.",
+      "type": "non-functional",
+      "category": "security",
+      "module": "Encryption",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 7,
+      "estimatedHours": 43,
+      "estimatedPersonWeeks": 1.07,
+      "estimateFactors": {
+        "baseStoryPoints": 5,
+        "categoryMultiplier": 1.2,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-027",
+      "statement": "Security requirement: audit logs for uploads and user actions.",
+      "type": "non-functional",
+      "category": "security",
+      "module": "Audit Logs",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 7,
+      "estimatedHours": 43,
+      "estimatedPersonWeeks": 1.07,
+      "estimateFactors": {
+        "baseStoryPoints": 5,
+        "categoryMultiplier": 1.2,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-028",
+      "statement": "Performance: efficient handling of large Excel datasets.",
+      "type": "non-functional",
+      "category": "performance",
+      "module": "Performance",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 4,
+      "estimatedHours": 25,
+      "estimatedPersonWeeks": 0.62,
+      "estimateFactors": {
+        "baseStoryPoints": 3,
+        "categoryMultiplier": 1.15,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-029",
+      "statement": "Performance: dashboard loading time under 3 seconds (target).",
+      "type": "non-functional",
+      "category": "performance",
+      "module": "Performance",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 4,
+      "estimatedHours": 25,
+      "estimatedPersonWeeks": 0.62,
+      "estimateFactors": {
+        "baseStoryPoints": 3,
+        "categoryMultiplier": 1.15,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-030",
+      "statement": "Infrastructure note: domain and SSL are pre-provisioned; hosting can be vendor-managed or integrated.",
+      "type": "functional",
+      "category": "core-platform",
+      "module": "Infrastructure",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 7,
+      "estimatedHours": 40,
+      "estimatedPersonWeeks": 1.0,
+      "estimateFactors": {
+        "baseStoryPoints": 5,
+        "categoryMultiplier": 1.1,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-031",
+      "statement": "Daily data ingestion: ingest daily purchase data (MTD) from Excel received via email at 10 AM.",
+      "type": "functional",
+      "category": "core-platform",
+      "module": "Data Ingestion",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 7,
+      "estimatedHours": 40,
+      "estimatedPersonWeeks": 1.0,
+      "estimateFactors": {
+        "baseStoryPoints": 5,
+        "categoryMultiplier": 1.1,
+        "ambiguityFactor": 1.2
+      }
+    },
+    {
+      "id": "REQ-032",
+      "statement": "Monthly rebate ingestion: ingest rebate data (Excel) for previous month and display by Pharmacy and Volume group.",
+      "type": "functional",
+      "category": "core-platform",
+      "module": "Data Ingestion",
+      "source": "inline-input.txt",
+      "estimatedStoryPoints": 3,
+      "estimatedHours": 16,
+      "estimatedPersonWeeks": 0.4,
+      "estimateFactors": {
+        "baseStoryPoints": 2,
+        "categoryMultiplier": 1.1,
+        "ambiguityFactor": 1.2
+      }
+    }
+  ],
+  "userStories": [
+    {
+      "id": "US-001",
+      "requirementId": "REQ-001",
+      "title": "Centralize pharmacy purchase data into a single platform.",
+      "category": "core-platform",
+      "story": "As a project team, I want the system to centralize pharmacy purchase data into a single platform so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to centralize pharmacy purchase data into a single platform, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Data Consolidation for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-002",
+      "requirementId": "REQ-002",
+      "title": "Provide performance visibility for pharmacy purchases, including GCR% and rebates.",
+      "category": "reporting",
+      "story": "As a project team, I want the system to provide performance visibility for pharmacy purchases, including GCR% and rebates so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to provide performance visibility for pharmacy purchases, including GCR% and rebates, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Performance Reporting for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-003",
+      "requirementId": "REQ-003",
+      "title": "Enable role-based access control for all user roles.",
+      "category": "security",
+      "story": "As a project team, I want the system to enable role-based access control for all user roles so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to enable role-based access control for all user roles, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under RBAC for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-004",
+      "requirementId": "REQ-004",
+      "title": "Replace manual tracking and Excel-based workflows with the platform.",
+      "category": "core-platform",
+      "story": "As a project team, I want the system to replace manual tracking and Excel-based workflows with the platform so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to replace manual tracking and Excel-based workflows with the platform, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Workflow Automation for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-005",
+      "requirementId": "REQ-005",
+      "title": "Daily dashboard visibility of purchase performance with GCR% and category breakdown.",
+      "category": "ui",
+      "story": "As a project team, I want the system to daily dashboard visibility of purchase performance with GCR% and category breakdown so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to daily dashboard visibility of purchase performance with GCR% and category breakdown, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Dashboard for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-006",
+      "requirementId": "REQ-006",
+      "title": "Support multiple accounts per pharmacy and provide account-level and combined views.",
+      "category": "ui",
+      "story": "As a project team, I want the system to support multiple accounts per pharmacy and provide account-level and combined views so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to support multiple accounts per pharmacy and provide account-level and combined views, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Accounts for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-007",
+      "requirementId": "REQ-007",
+      "title": "GCR% tracking: display current GCR%, calculation logic, tier thresholds, and rebate impact; provide visual charts.",
+      "category": "reporting",
+      "story": "As a project team, I want the system to gCR% tracking: display current GCR%, calculation logic, tier thresholds, and rebate impact; provide visual charts so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to gCR% tracking: display current GCR%, calculation logic, tier thresholds, and rebate impact; provide visual charts, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under GCR & Rebates for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-008",
+      "requirementId": "REQ-008",
+      "title": "Rebate module to display monthly rebates and support a custom calculation for a volume group.",
+      "category": "reporting",
+      "story": "As a project team, I want the system to rebate module to display monthly rebates and support a custom calculation for a volume group so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to rebate module to display monthly rebates and support a custom calculation for a volume group, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Rebates for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-009",
+      "requirementId": "REQ-009",
+      "title": "Data Upload System: admin interface to upload daily and monthly files with validation, error handling, and logs.",
+      "category": "core-platform",
+      "story": "As a delivery manager, I want the system to data Upload System: admin interface to upload daily and monthly files with validation, error handling, and logs so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to data Upload System: admin interface to upload daily and monthly files with validation, error handling, and logs, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Data Ingestion for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-010",
+      "requirementId": "REQ-010",
+      "title": "Price Request Form: allow file-supported submissions for pharmacists and volume-group users with admin visibility.",
+      "category": "ui",
+      "story": "As a delivery manager, I want the system to price Request Form: allow file-supported submissions for pharmacists and volume-group users with admin visibility so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to price Request Form: allow file-supported submissions for pharmacists and volume-group users with admin visibility, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Pricing & Submissions for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-011",
+      "requirementId": "REQ-011",
+      "title": "Admin Dashboard to manage Pharmacies, Accounts, Volume Groups, and user roles/permissions; upload data files.",
+      "category": "core-platform",
+      "story": "As a delivery manager, I want the system to admin Dashboard to manage Pharmacies, Accounts, Volume Groups, and user roles/permissions; upload data files so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to admin Dashboard to manage Pharmacies, Accounts, Volume Groups, and user roles/permissions; upload data files, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Admin for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-012",
+      "requirementId": "REQ-012",
+      "title": "Master Data Management: structured input for Pharmacy data, account mappings, volume groups, and sales onboarding data.",
+      "category": "core-platform",
+      "story": "As a project team, I want the system to master Data Management: structured input for Pharmacy data, account mappings, volume groups, and sales onboarding data so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to master Data Management: structured input for Pharmacy data, account mappings, volume groups, and sales onboarding data, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Master Data for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-013",
+      "requirementId": "REQ-013",
+      "title": "Tech stack: backend Python (Django or FastAPI), frontend React, database PostgreSQL, hosting AWS.",
+      "category": "core-platform",
+      "story": "As a project team, I want the system to tech stack: backend Python (Django or FastAPI), frontend React, database PostgreSQL, hosting AWS so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to tech stack: backend Python (Django or FastAPI), frontend React, database PostgreSQL, hosting AWS, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Tech Stack for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-014",
+      "requirementId": "REQ-014",
+      "title": "Must-have: scalable architecture.",
+      "category": "performance",
+      "story": "As a project team, I want the system to must-have: scalable architecture so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to must-have: scalable architecture, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Architecture for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-015",
+      "requirementId": "REQ-015",
+      "title": "Must-have: API-driven backend.",
+      "category": "core-platform",
+      "story": "As a project team, I want the system to must-have: API-driven backend so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to must-have: API-driven backend, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Backend for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-016",
+      "requirementId": "REQ-016",
+      "title": "Must-have: modular codebase.",
+      "category": "core-platform",
+      "story": "As a project team, I want the system to must-have: modular codebase so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to must-have: modular codebase, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Codebase for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-017",
+      "requirementId": "REQ-017",
+      "title": "Must-have: secure authentication system.",
+      "category": "security",
+      "story": "As a project team, I want the system to must-have: secure authentication system so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to must-have: secure authentication system, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Authentication for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-018",
+      "requirementId": "REQ-018",
+      "title": "Deliverables: fully functional web app, source code, deployment setup, basic documentation, and post-launch support plan.",
+      "category": "core-platform",
+      "story": "As a project team, I want the system to deliverables: fully functional web app, source code, deployment setup, basic documentation, and post-launch support plan so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to deliverables: fully functional web app, source code, deployment setup, basic documentation, and post-launch support plan, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Delivery for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-019",
+      "requirementId": "REQ-019",
+      "title": "Timeline: provide estimated MVP timeline and phase-wise breakdown.",
+      "category": "core-platform",
+      "story": "As a project team, I want the system to timeline: provide estimated MVP timeline and phase-wise breakdown so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to timeline: provide estimated MVP timeline and phase-wise breakdown, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Timeline for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-020",
+      "requirementId": "REQ-020",
+      "title": "Proposal: include cost estimate, timeline, tech stack confirmation, experience, team structure, and support plan.",
+      "category": "core-platform",
+      "story": "As a project team, I want the system to proposal: include cost estimate, timeline, tech stack confirmation, experience, team structure, and support plan so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to proposal: include cost estimate, timeline, tech stack confirmation, experience, team structure, and support plan, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Proposal for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-021",
+      "requirementId": "REQ-021",
+      "title": "Future integrations: API integrations with vendor platforms.",
+      "category": "integrations",
+      "story": "As a project team, I want the system to future integrations: API integrations with vendor platforms so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to future integrations: API integrations with vendor platforms, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Future Integrations for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-022",
+      "requirementId": "REQ-022",
+      "title": "Future data ingestion: automated email ingestion for auto-processing files.",
+      "category": "integrations",
+      "story": "As a project team, I want the system to future data ingestion: automated email ingestion for auto-processing files so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to future data ingestion: automated email ingestion for auto-processing files, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Data Ingestion for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-023",
+      "requirementId": "REQ-023",
+      "title": "Future analytics: advanced analytics and forecasting.",
+      "category": "ai",
+      "story": "As a project team, I want the system to future analytics: advanced analytics and forecasting so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to future analytics: advanced analytics and forecasting, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Analytics for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-024",
+      "requirementId": "REQ-024",
+      "title": "Future notifications: alert system for GCR threshold alerts.",
+      "category": "reporting",
+      "story": "As a project team, I want the system to future notifications: alert system for GCR threshold alerts so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to future notifications: alert system for GCR threshold alerts, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Alerts/Notifications for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-025",
+      "requirementId": "REQ-025",
+      "title": "Security requirement: data isolation per user type.",
+      "category": "security",
+      "story": "As a project team, I want the system to security requirement: data isolation per user type so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to security requirement: data isolation per user type, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Data Isolation for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-026",
+      "requirementId": "REQ-026",
+      "title": "Security requirement: HTTPS encryption for data in transit.",
+      "category": "security",
+      "story": "As a project team, I want the system to security requirement: HTTPS encryption for data in transit so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to security requirement: HTTPS encryption for data in transit, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Encryption for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-027",
+      "requirementId": "REQ-027",
+      "title": "Security requirement: audit logs for uploads and user actions.",
+      "category": "security",
+      "story": "As a project team, I want the system to security requirement: audit logs for uploads and user actions so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to security requirement: audit logs for uploads and user actions, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Audit Logs for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-028",
+      "requirementId": "REQ-028",
+      "title": "Performance: efficient handling of large Excel datasets.",
+      "category": "performance",
+      "story": "As a project team, I want the system to performance: efficient handling of large Excel datasets so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to performance: efficient handling of large Excel datasets, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Performance for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-029",
+      "requirementId": "REQ-029",
+      "title": "Performance: dashboard loading time under 3 seconds (target).",
+      "category": "performance",
+      "story": "As a project team, I want the system to performance: dashboard loading time under 3 seconds (target) so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to performance: dashboard loading time under 3 seconds (target), then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Performance for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-030",
+      "requirementId": "REQ-030",
+      "title": "Infrastructure note: domain and SSL are pre-provisioned; hosting can be vendor-managed or integrated.",
+      "category": "core-platform",
+      "story": "As a project team, I want the system to infrastructure note: domain and SSL are pre-provisioned; hosting can be vendor-managed or integrated so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to infrastructure note: domain and SSL are pre-provisioned; hosting can be vendor-managed or integrated, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Infrastructure for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-031",
+      "requirementId": "REQ-031",
+      "title": "Daily data ingestion: ingest daily purchase data (MTD) from Excel received via email at 10 AM.",
+      "category": "core-platform",
+      "story": "As a project team, I want the system to daily data ingestion: ingest daily purchase data (MTD) from Excel received via email at 10 AM so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to daily data ingestion: ingest daily purchase data (MTD) from Excel received via email at 10 AM, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Data Ingestion for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-032",
+      "requirementId": "REQ-032",
+      "title": "Monthly rebate ingestion: ingest rebate data (Excel) for previous month and display by Pharmacy and Volume group.",
+      "category": "core-platform",
+      "story": "As a project team, I want the system to monthly rebate ingestion: ingest rebate data (Excel) for previous month and display by Pharmacy and Volume group so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to monthly rebate ingestion: ingest rebate data (Excel) for previous month and display by Pharmacy and Volume group, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Data Ingestion for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    }
+  ],
+  "moduleEstimates": [
+    {
+      "module": "Data Consolidation",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "storyPoints": 3,
+      "hours": 19,
+      "personWeeks": 0.5,
+      "baseHours": 16,
+      "baseStoryPoints": 3,
+      "calibrationFactor": 1.183
+    },
+    {
+      "module": "Performance Reporting",
+      "categories": [
+        "reporting"
+      ],
+      "requirementIds": [
+        "REQ-002"
+      ],
+      "storyPoints": 4,
+      "hours": 26,
+      "personWeeks": 0.7,
+      "baseHours": 23,
+      "baseStoryPoints": 4,
+      "calibrationFactor": 1.13
+    },
+    {
+      "module": "RBAC",
+      "categories": [
+        "security"
+      ],
+      "requirementIds": [
+        "REQ-003"
+      ],
+      "storyPoints": 4,
+      "hours": 22,
+      "personWeeks": 0.6,
+      "baseHours": 17,
+      "baseStoryPoints": 3,
+      "calibrationFactor": 1.291
+    },
+    {
+      "module": "Workflow Automation",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-004"
+      ],
+      "storyPoints": 6,
+      "hours": 38,
+      "personWeeks": 0.9,
+      "baseHours": 32,
+      "baseStoryPoints": 5,
+      "calibrationFactor": 1.183
+    },
+    {
+      "module": "Dashboard",
+      "categories": [
+        "ui"
+      ],
+      "requirementIds": [
+        "REQ-005"
+      ],
+      "storyPoints": 6,
+      "hours": 39,
+      "personWeeks": 1.0,
+      "baseHours": 36,
+      "baseStoryPoints": 6,
+      "calibrationFactor": 1.076
+    },
+    {
+      "module": "Accounts",
+      "categories": [
+        "ui"
+      ],
+      "requirementIds": [
+        "REQ-006"
+      ],
+      "storyPoints": 4,
+      "hours": 24,
+      "personWeeks": 0.6,
+      "baseHours": 22,
+      "baseStoryPoints": 4,
+      "calibrationFactor": 1.076
+    },
+    {
+      "module": "GCR & Rebates",
+      "categories": [
+        "reporting"
+      ],
+      "requirementIds": [
+        "REQ-007"
+      ],
+      "storyPoints": 3,
+      "hours": 17,
+      "personWeeks": 0.4,
+      "baseHours": 15,
+      "baseStoryPoints": 2,
+      "calibrationFactor": 1.13
+    },
+    {
+      "module": "Rebates",
+      "categories": [
+        "reporting"
+      ],
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "storyPoints": 3,
+      "hours": 17,
+      "personWeeks": 0.4,
+      "baseHours": 15,
+      "baseStoryPoints": 2,
+      "calibrationFactor": 1.13
+    },
+    {
+      "module": "Data Ingestion",
+      "categories": [
+        "core-platform",
+        "integrations"
+      ],
+      "requirementIds": [
+        "REQ-009",
+        "REQ-022",
+        "REQ-031",
+        "REQ-032"
+      ],
+      "storyPoints": 32,
+      "hours": 190,
+      "personWeeks": 4.8,
+      "baseHours": 141,
+      "baseStoryPoints": 25,
+      "calibrationFactor": 1.345
+    },
+    {
+      "module": "Pricing & Submissions",
+      "categories": [
+        "ui"
+      ],
+      "requirementIds": [
+        "REQ-010"
+      ],
+      "storyPoints": 2,
+      "hours": 15,
+      "personWeeks": 0.4,
+      "baseHours": 14,
+      "baseStoryPoints": 2,
+      "calibrationFactor": 1.076
+    },
+    {
+      "module": "Admin",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-011"
+      ],
+      "storyPoints": 3,
+      "hours": 19,
+      "personWeeks": 0.5,
+      "baseHours": 16,
+      "baseStoryPoints": 3,
+      "calibrationFactor": 1.183
+    },
+    {
+      "module": "Master Data",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-012"
+      ],
+      "storyPoints": 3,
+      "hours": 19,
+      "personWeeks": 0.5,
+      "baseHours": 16,
+      "baseStoryPoints": 3,
+      "calibrationFactor": 1.183
+    },
+    {
+      "module": "Tech Stack",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-013"
+      ],
+      "storyPoints": 6,
+      "hours": 38,
+      "personWeeks": 0.9,
+      "baseHours": 32,
+      "baseStoryPoints": 5,
+      "calibrationFactor": 1.183
+    },
+    {
+      "module": "Architecture",
+      "categories": [
+        "performance"
+      ],
+      "requirementIds": [
+        "REQ-014"
+      ],
+      "storyPoints": 5,
+      "hours": 31,
+      "personWeeks": 0.8,
+      "baseHours": 25,
+      "baseStoryPoints": 4,
+      "calibrationFactor": 1.237
+    },
+    {
+      "module": "Backend",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-015"
+      ],
+      "storyPoints": 6,
+      "hours": 38,
+      "personWeeks": 0.9,
+      "baseHours": 32,
+      "baseStoryPoints": 5,
+      "calibrationFactor": 1.183
+    },
+    {
+      "module": "Codebase",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-016"
+      ],
+      "storyPoints": 3,
+      "hours": 19,
+      "personWeeks": 0.5,
+      "baseHours": 16,
+      "baseStoryPoints": 3,
+      "calibrationFactor": 1.183
+    },
+    {
+      "module": "Authentication",
+      "categories": [
+        "security"
+      ],
+      "requirementIds": [
+        "REQ-017"
+      ],
+      "storyPoints": 4,
+      "hours": 22,
+      "personWeeks": 0.6,
+      "baseHours": 17,
+      "baseStoryPoints": 3,
+      "calibrationFactor": 1.291
+    },
+    {
+      "module": "Delivery",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-018"
+      ],
+      "storyPoints": 5,
+      "hours": 28,
+      "personWeeks": 0.7,
+      "baseHours": 24,
+      "baseStoryPoints": 4,
+      "calibrationFactor": 1.183
+    },
+    {
+      "module": "Timeline",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-019"
+      ],
+      "storyPoints": 8,
+      "hours": 47,
+      "personWeeks": 1.2,
+      "baseHours": 40,
+      "baseStoryPoints": 7,
+      "calibrationFactor": 1.183
+    },
+    {
+      "module": "Proposal",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-020"
+      ],
+      "storyPoints": 8,
+      "hours": 47,
+      "personWeeks": 1.2,
+      "baseHours": 40,
+      "baseStoryPoints": 7,
+      "calibrationFactor": 1.183
+    },
+    {
+      "module": "Future Integrations",
+      "categories": [
+        "integrations"
+      ],
+      "requirementIds": [
+        "REQ-021"
+      ],
+      "storyPoints": 12,
+      "hours": 73,
+      "personWeeks": 1.8,
+      "baseHours": 54,
+      "baseStoryPoints": 9,
+      "calibrationFactor": 1.345
+    },
+    {
+      "module": "Analytics",
+      "categories": [
+        "ai"
+      ],
+      "requirementIds": [
+        "REQ-023"
+      ],
+      "storyPoints": 4,
+      "hours": 27,
+      "personWeeks": 0.7,
+      "baseHours": 19,
+      "baseStoryPoints": 3,
+      "calibrationFactor": 1.399
+    },
+    {
+      "module": "Alerts/Notifications",
+      "categories": [
+        "reporting"
+      ],
+      "requirementIds": [
+        "REQ-024"
+      ],
+      "storyPoints": 3,
+      "hours": 17,
+      "personWeeks": 0.4,
+      "baseHours": 15,
+      "baseStoryPoints": 2,
+      "calibrationFactor": 1.13
+    },
+    {
+      "module": "Data Isolation",
+      "categories": [
+        "security"
+      ],
+      "requirementIds": [
+        "REQ-025"
+      ],
+      "storyPoints": 9,
+      "hours": 56,
+      "personWeeks": 1.4,
+      "baseHours": 43,
+      "baseStoryPoints": 7,
+      "calibrationFactor": 1.291
+    },
+    {
+      "module": "Encryption",
+      "categories": [
+        "security"
+      ],
+      "requirementIds": [
+        "REQ-026"
+      ],
+      "storyPoints": 9,
+      "hours": 56,
+      "personWeeks": 1.4,
+      "baseHours": 43,
+      "baseStoryPoints": 7,
+      "calibrationFactor": 1.291
+    },
+    {
+      "module": "Audit Logs",
+      "categories": [
+        "security"
+      ],
+      "requirementIds": [
+        "REQ-027"
+      ],
+      "storyPoints": 9,
+      "hours": 56,
+      "personWeeks": 1.4,
+      "baseHours": 43,
+      "baseStoryPoints": 7,
+      "calibrationFactor": 1.291
+    },
+    {
+      "module": "Performance",
+      "categories": [
+        "performance"
+      ],
+      "requirementIds": [
+        "REQ-028",
+        "REQ-029"
+      ],
+      "storyPoints": 10,
+      "hours": 62,
+      "personWeeks": 1.6,
+      "baseHours": 50,
+      "baseStoryPoints": 8,
+      "calibrationFactor": 1.237
+    },
+    {
+      "module": "Infrastructure",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-030"
+      ],
+      "storyPoints": 8,
+      "hours": 47,
+      "personWeeks": 1.2,
+      "baseHours": 40,
+      "baseStoryPoints": 7,
+      "calibrationFactor": 1.183
+    }
+  ],
+  "baseModuleEstimates": [
+    {
+      "module": "Data Consolidation",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "storyPoints": 3,
+      "hours": 16.0,
+      "personWeeks": 0.4
+    },
+    {
+      "module": "Performance Reporting",
+      "categories": [
+        "reporting"
+      ],
+      "requirementIds": [
+        "REQ-002"
+      ],
+      "storyPoints": 4,
+      "hours": 23.0,
+      "personWeeks": 0.6
+    },
+    {
+      "module": "RBAC",
+      "categories": [
+        "security"
+      ],
+      "requirementIds": [
+        "REQ-003"
+      ],
+      "storyPoints": 3,
+      "hours": 17.0,
+      "personWeeks": 0.4
+    },
+    {
+      "module": "Workflow Automation",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-004"
+      ],
+      "storyPoints": 5,
+      "hours": 32.0,
+      "personWeeks": 0.8
+    },
+    {
+      "module": "Dashboard",
+      "categories": [
+        "ui"
+      ],
+      "requirementIds": [
+        "REQ-005"
+      ],
+      "storyPoints": 6,
+      "hours": 36.0,
+      "personWeeks": 0.9
+    },
+    {
+      "module": "Accounts",
+      "categories": [
+        "ui"
+      ],
+      "requirementIds": [
+        "REQ-006"
+      ],
+      "storyPoints": 4,
+      "hours": 22.0,
+      "personWeeks": 0.6
+    },
+    {
+      "module": "GCR & Rebates",
+      "categories": [
+        "reporting"
+      ],
+      "requirementIds": [
+        "REQ-007"
+      ],
+      "storyPoints": 2,
+      "hours": 15.0,
+      "personWeeks": 0.4
+    },
+    {
+      "module": "Rebates",
+      "categories": [
+        "reporting"
+      ],
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "storyPoints": 2,
+      "hours": 15.0,
+      "personWeeks": 0.4
+    },
+    {
+      "module": "Data Ingestion",
+      "categories": [
+        "core-platform",
+        "integrations"
+      ],
+      "requirementIds": [
+        "REQ-009",
+        "REQ-022",
+        "REQ-031",
+        "REQ-032"
+      ],
+      "storyPoints": 25,
+      "hours": 141.0,
+      "personWeeks": 3.5
+    },
+    {
+      "module": "Pricing & Submissions",
+      "categories": [
+        "ui"
+      ],
+      "requirementIds": [
+        "REQ-010"
+      ],
+      "storyPoints": 2,
+      "hours": 14.0,
+      "personWeeks": 0.3
+    },
+    {
+      "module": "Admin",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-011"
+      ],
+      "storyPoints": 3,
+      "hours": 16.0,
+      "personWeeks": 0.4
+    },
+    {
+      "module": "Master Data",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-012"
+      ],
+      "storyPoints": 3,
+      "hours": 16.0,
+      "personWeeks": 0.4
+    },
+    {
+      "module": "Tech Stack",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-013"
+      ],
+      "storyPoints": 5,
+      "hours": 32.0,
+      "personWeeks": 0.8
+    },
+    {
+      "module": "Architecture",
+      "categories": [
+        "performance"
+      ],
+      "requirementIds": [
+        "REQ-014"
+      ],
+      "storyPoints": 4,
+      "hours": 25.0,
+      "personWeeks": 0.6
+    },
+    {
+      "module": "Backend",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-015"
+      ],
+      "storyPoints": 5,
+      "hours": 32.0,
+      "personWeeks": 0.8
+    },
+    {
+      "module": "Codebase",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-016"
+      ],
+      "storyPoints": 3,
+      "hours": 16.0,
+      "personWeeks": 0.4
+    },
+    {
+      "module": "Authentication",
+      "categories": [
+        "security"
+      ],
+      "requirementIds": [
+        "REQ-017"
+      ],
+      "storyPoints": 3,
+      "hours": 17.0,
+      "personWeeks": 0.4
+    },
+    {
+      "module": "Delivery",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-018"
+      ],
+      "storyPoints": 4,
+      "hours": 24.0,
+      "personWeeks": 0.6
+    },
+    {
+      "module": "Timeline",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-019"
+      ],
+      "storyPoints": 7,
+      "hours": 40.0,
+      "personWeeks": 1.0
+    },
+    {
+      "module": "Proposal",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-020"
+      ],
+      "storyPoints": 7,
+      "hours": 40.0,
+      "personWeeks": 1.0
+    },
+    {
+      "module": "Future Integrations",
+      "categories": [
+        "integrations"
+      ],
+      "requirementIds": [
+        "REQ-021"
+      ],
+      "storyPoints": 9,
+      "hours": 54.0,
+      "personWeeks": 1.4
+    },
+    {
+      "module": "Analytics",
+      "categories": [
+        "ai"
+      ],
+      "requirementIds": [
+        "REQ-023"
+      ],
+      "storyPoints": 3,
+      "hours": 19.0,
+      "personWeeks": 0.5
+    },
+    {
+      "module": "Alerts/Notifications",
+      "categories": [
+        "reporting"
+      ],
+      "requirementIds": [
+        "REQ-024"
+      ],
+      "storyPoints": 2,
+      "hours": 15.0,
+      "personWeeks": 0.4
+    },
+    {
+      "module": "Data Isolation",
+      "categories": [
+        "security"
+      ],
+      "requirementIds": [
+        "REQ-025"
+      ],
+      "storyPoints": 7,
+      "hours": 43.0,
+      "personWeeks": 1.1
+    },
+    {
+      "module": "Encryption",
+      "categories": [
+        "security"
+      ],
+      "requirementIds": [
+        "REQ-026"
+      ],
+      "storyPoints": 7,
+      "hours": 43.0,
+      "personWeeks": 1.1
+    },
+    {
+      "module": "Audit Logs",
+      "categories": [
+        "security"
+      ],
+      "requirementIds": [
+        "REQ-027"
+      ],
+      "storyPoints": 7,
+      "hours": 43.0,
+      "personWeeks": 1.1
+    },
+    {
+      "module": "Performance",
+      "categories": [
+        "performance"
+      ],
+      "requirementIds": [
+        "REQ-028",
+        "REQ-029"
+      ],
+      "storyPoints": 8,
+      "hours": 50.0,
+      "personWeeks": 1.2
+    },
+    {
+      "module": "Infrastructure",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-030"
+      ],
+      "storyPoints": 7,
+      "hours": 40.0,
+      "personWeeks": 1.0
+    }
+  ],
+  "estimateCalibration": {
+    "applied": true,
+    "baseHours": 896.0,
+    "benchmarkAdjustedHours": 643,
+    "benchmarkScale": 0.85,
+    "nonFunctionalFactor": 1.055,
+    "ambiguityFactor": 1.2,
+    "categoryFactors": {
+      "Data Consolidation": 1.1,
+      "Performance Reporting": 1.05,
+      "RBAC": 1.2,
+      "Workflow Automation": 1.1,
+      "Dashboard": 1.0,
+      "Accounts": 1.0,
+      "GCR & Rebates": 1.05,
+      "Rebates": 1.05,
+      "Data Ingestion": 1.25,
+      "Pricing & Submissions": 1.0,
+      "Admin": 1.1,
+      "Master Data": 1.1,
+      "Tech Stack": 1.1,
+      "Architecture": 1.15,
+      "Backend": 1.1,
+      "Codebase": 1.1,
+      "Authentication": 1.2,
+      "Delivery": 1.1,
+      "Timeline": 1.1,
+      "Proposal": 1.1,
+      "Future Integrations": 1.25,
+      "Analytics": 1.3,
+      "Alerts/Notifications": 1.05,
+      "Data Isolation": 1.2,
+      "Encryption": 1.2,
+      "Audit Logs": 1.2,
+      "Performance": 1.15,
+      "Infrastructure": 1.1
+    }
+  },
+  "timeline": {
+    "sprintVelocity": 24,
+    "projectedDurationWeeks": 16,
+    "sprintPlan": [
+      {
+        "sprint": 1,
+        "objective": "Foundation, ingestion, and discovery workflows",
+        "plannedModules": [
+          {
+            "module": "Data Ingestion",
+            "allocatedStoryPoints": 24
+          }
+        ],
+        "capacityStoryPoints": 24
+      },
+      {
+        "sprint": 2,
+        "objective": "Delivery increment 2",
+        "plannedModules": [
+          {
+            "module": "Data Ingestion",
+            "allocatedStoryPoints": 8
+          },
+          {
+            "module": "Future Integrations",
+            "allocatedStoryPoints": 12
+          },
+          {
+            "module": "Performance Reporting",
+            "allocatedStoryPoints": 4
+          }
+        ],
+        "capacityStoryPoints": 24
+      },
+      {
+        "sprint": 3,
+        "objective": "Delivery increment 3",
+        "plannedModules": [
+          {
+            "module": "Performance",
+            "allocatedStoryPoints": 10
+          },
+          {
+            "module": "Data Isolation",
+            "allocatedStoryPoints": 9
+          },
+          {
+            "module": "Architecture",
+            "allocatedStoryPoints": 5
+          }
+        ],
+        "capacityStoryPoints": 24
+      },
+      {
+        "sprint": 4,
+        "objective": "Delivery increment 4",
+        "plannedModules": [
+          {
+            "module": "Encryption",
+            "allocatedStoryPoints": 9
+          },
+          {
+            "module": "Audit Logs",
+            "allocatedStoryPoints": 9
+          },
+          {
+            "module": "Workflow Automation",
+            "allocatedStoryPoints": 6
+          }
+        ],
+        "capacityStoryPoints": 24
+      },
+      {
+        "sprint": 5,
+        "objective": "Delivery increment 5",
+        "plannedModules": [
+          {
+            "module": "Timeline",
+            "allocatedStoryPoints": 8
+          },
+          {
+            "module": "Proposal",
+            "allocatedStoryPoints": 8
+          },
+          {
+            "module": "Infrastructure",
+            "allocatedStoryPoints": 8
+          }
+        ],
+        "capacityStoryPoints": 24
+      },
+      {
+        "sprint": 6,
+        "objective": "Delivery increment 6",
+        "plannedModules": [
+          {
+            "module": "Dashboard",
+            "allocatedStoryPoints": 6
+          },
+          {
+            "module": "Tech Stack",
+            "allocatedStoryPoints": 6
+          },
+          {
+            "module": "Backend",
+            "allocatedStoryPoints": 6
+          },
+          {
+            "module": "Delivery",
+            "allocatedStoryPoints": 5
+          }
+        ],
+        "capacityStoryPoints": 24
+      },
+      {
+        "sprint": 7,
+        "objective": "Delivery increment 7",
+        "plannedModules": [
+          {
+            "module": "RBAC",
+            "allocatedStoryPoints": 4
+          },
+          {
+            "module": "Accounts",
+            "allocatedStoryPoints": 4
+          },
+          {
+            "module": "Authentication",
+            "allocatedStoryPoints": 4
+          },
+          {
+            "module": "Analytics",
+            "allocatedStoryPoints": 4
+          },
+          {
+            "module": "Data Consolidation",
+            "allocatedStoryPoints": 3
+          },
+          {
+            "module": "GCR & Rebates",
+            "allocatedStoryPoints": 3
+          },
+          {
+            "module": "Pricing & Submissions",
+            "allocatedStoryPoints": 2
+          }
+        ],
+        "capacityStoryPoints": 24
+      },
+      {
+        "sprint": 8,
+        "objective": "Delivery increment 8",
+        "plannedModules": [
+          {
+            "module": "Rebates",
+            "allocatedStoryPoints": 3
+          },
+          {
+            "module": "Admin",
+            "allocatedStoryPoints": 3
+          },
+          {
+            "module": "Master Data",
+            "allocatedStoryPoints": 3
+          },
+          {
+            "module": "Codebase",
+            "allocatedStoryPoints": 3
+          },
+          {
+            "module": "Alerts/Notifications",
+            "allocatedStoryPoints": 3
+          }
+        ],
+        "capacityStoryPoints": 24
+      }
+    ]
+  },
+  "resourcePlan": [
+    {
+      "role": "Product / Business Analyst",
+      "allocation": "1.0 FTE",
+      "focus": "Requirement refinement, acceptance criteria, ambiguity removal"
+    },
+    {
+      "role": "AI / NLP Engineer",
+      "allocation": "1.0 FTE",
+      "focus": "Extraction, classification, confidence scoring"
+    },
+    {
+      "role": "Backend Engineer",
+      "allocation": "2.0 FTE",
+      "focus": "Ingestion pipelines, estimation services, integrations"
+    },
+    {
+      "role": "Frontend Engineer",
+      "allocation": "1.0 FTE",
+      "focus": "Review workspace, dashboards, export surfaces"
+    },
+    {
+      "role": "QA / Test Engineer",
+      "allocation": "1.0 FTE",
+      "focus": "Requirement traceability, workflow validation, regression coverage"
+    },
+    {
+      "role": "Security Architect",
+      "allocation": "0.5 FTE",
+      "focus": "RBAC, audit, compliance, data governance"
+    }
+  ],
+  "risks": [
+    {
+      "requirementId": "REQ-003",
+      "severity": "medium",
+      "risk": "May imply very broad coverage without clear constraints.",
+      "mitigation": "Clarify release boundaries and turn vague language into testable acceptance criteria."
+    },
+    {
+      "requirementId": "REQ-010",
+      "severity": "medium",
+      "risk": "May imply very broad coverage without clear constraints.",
+      "mitigation": "Clarify release boundaries and turn vague language into testable acceptance criteria."
+    },
+    {
+      "requirementId": "REQ-021",
+      "severity": "medium",
+      "risk": "Mentions future capability without release boundary.",
+      "mitigation": "Clarify release boundaries and turn vague language into testable acceptance criteria."
+    },
+    {
+      "requirementId": "REQ-022",
+      "severity": "medium",
+      "risk": "Mentions future capability without release boundary.",
+      "mitigation": "Clarify release boundaries and turn vague language into testable acceptance criteria."
+    },
+    {
+      "requirementId": "REQ-023",
+      "severity": "medium",
+      "risk": "Mentions future capability without release boundary.",
+      "mitigation": "Clarify release boundaries and turn vague language into testable acceptance criteria."
+    },
+    {
+      "requirementId": "REQ-024",
+      "severity": "medium",
+      "risk": "Mentions future capability without release boundary.",
+      "mitigation": "Clarify release boundaries and turn vague language into testable acceptance criteria."
+    },
+    {
+      "requirementId": "GLOBAL",
+      "severity": "medium",
+      "risk": "Data Ingestion is large enough to require phased delivery decisions.",
+      "mitigation": "Break the module into MVP, phase 2, and deferred enhancements."
+    },
+    {
+      "requirementId": "LLM",
+      "severity": "medium",
+      "risk": "Exact GCR% calculation logic and rebate tier definitions may evolve over time.",
+      "mitigation": "Clarify this ambiguity with stakeholders before locking the scope baseline."
+    },
+    {
+      "requirementId": "LLM",
+      "severity": "medium",
+      "risk": "Future scope items (mobile app, additional integrations) are not defined for MVP.",
+      "mitigation": "Clarify this ambiguity with stakeholders before locking the scope baseline."
+    },
+    {
+      "requirementId": "LLM",
+      "severity": "medium",
+      "risk": "Admin fee-related data access restrictions require clarification across roles.",
+      "mitigation": "Clarify this ambiguity with stakeholders before locking the scope baseline."
+    },
+    {
+      "requirementId": "LLM",
+      "severity": "medium",
+      "risk": "Data retention, archival policies, and data lifecycle are not specified.",
+      "mitigation": "Clarify this ambiguity with stakeholders before locking the scope baseline."
+    },
+    {
+      "requirementId": "LLM",
+      "severity": "medium",
+      "risk": "Exact data formats and mappings for daily/monthly Excel files may require standardization.",
+      "mitigation": "Clarify this ambiguity with stakeholders before locking the scope baseline."
+    }
+  ],
+  "confidenceScore": 85,
+  "analysisProvider": "openai",
+  "historicalEstimateGuidance": {
+    "estimateMethod": "historical-guided",
+    "benchmarkMatches": [
+      {
+        "projectName": "LinkPay Platform MVP Development",
+        "industry": "Healthcare",
+        "score": 4.49,
+        "matchedCategories": [
+          "ai",
+          "core-platform",
+          "integrations",
+          "performance",
+          "reporting",
+          "security",
+          "ui"
+        ],
+        "matchedModules": [],
+        "matchedSignals": [
+          "api",
+          "authentication",
+          "dashboard",
+          "email",
+          "timeline"
+        ],
+        "matchedStack": [
+          "aws",
+          "postgresql",
+          "react"
+        ],
+        "referenceHours": 480,
+        "referenceStoryPoints": 80,
+        "complexityBand": "high",
+        "timelineWeeks": "",
+        "costUSD": null,
+        "teamRoles": [
+          "Devops",
+          "Project Manager",
+          "Qa Engineer"
+        ],
+        "techStack": {
+          "frontend": [
+            "next.js",
+            "react"
+          ],
+          "backend": [
+            "node.js"
+          ],
+          "database": [
+            "postgresql",
+            "redis"
+          ],
+          "infrastructure": [
+            "aws",
+            "rds"
+          ]
+        },
+        "scopeHighlights": [],
+        "assumptions": [
+          "Step 2 \u2014 Core Development (Weeks 3\u201310) \u2014 Parallel Tracks",
+          "Eight weeks of parallel-track development. Each module\u2019s backend and frontend tracks run concurrently against agreed API contracts. A module enters rolling QA as soon as its core functionality is complete \u2014 testing never waits for the full build.",
+          "Step 3 \u2014 Integration QA, UAT & Soft Launch (Weeks 11\u201312)",
+          "All modules have individually passed rolling QA by Week 10. Weeks 11\u201312 deliver full integration testing, client UAT on the assembled platform, security hardening, and controlled soft launch.",
+          "MVP 1 Launch Gate: All items in MVP Readiness Manual 9.4 must be verified before any corridor opens to real users.",
+          "MVP 2 \u2014 8 Weeks (Commences After MVP 1 Pilot Sign-Off)",
+          "MVP 2 uses the same parallel-track model. Discovery is compressed to 1 week since the engineering baseline, Rapyd integration, and LaunchDarkly infrastructure are already in production. Four modules are developed in parallel across Weeks 2\u20136, with full regression, UAT, and GA launch in Weeks 7\u20138.",
+          "Step 1 \u2014 Discovery & Planning (Week 1)",
+          "Step 2 \u2014 Core Development (Weeks 2\u20136) \u2014 Parallel Tracks",
+          "Step 3 \u2014 Full QA, UAT & GA Launch (Weeks 7\u20138)",
+          "The following dedicated in-house team will be assigned exclusively to the LinkPay project. All team members are direct Ahex Technologies employees \u2014 no subcontracting.",
+          "Communication: Monday\u2013Friday 9:30 AM \u2013 5:30 PM IST (overlap with client time zone arranged per milestone needs). Responses within 24 business hours. Bi-weekly sprint reviews via Zoom plus ad hoc sessions as needed. 24/7 incident response during soft launch and pilot periods."
+        ]
+      },
+      {
+        "projectName": "Data-driven  Pharmacy  Performance  Web-Platform",
+        "industry": "Healthcare",
+        "score": 4.47,
+        "matchedCategories": [
+          "ai",
+          "core-platform",
+          "integrations",
+          "performance",
+          "reporting",
+          "security",
+          "ui"
+        ],
+        "matchedModules": [],
+        "matchedSignals": [
+          "api",
+          "authentication",
+          "dashboard",
+          "email",
+          "estimate",
+          "timeline"
+        ],
+        "matchedStack": [
+          "aws",
+          "django",
+          "fastapi",
+          "postgresql",
+          "python",
+          "react"
+        ],
+        "referenceHours": 20,
+        "referenceStoryPoints": 8,
+        "complexityBand": "low",
+        "timelineWeeks": "10  -  12  Weeks",
+        "costUSD": 18200.0,
+        "teamRoles": [
+          "Devops",
+          "Project Manager"
+        ],
+        "techStack": {
+          "frontend": [
+            "next.js",
+            "react"
+          ],
+          "backend": [
+            "django",
+            "express",
+            "fastapi",
+            "nest.js",
+            "node.js",
+            "python"
+          ],
+          "database": [
+            "postgresql",
+            "redis"
+          ],
+          "infrastructure": [
+            "aws",
+            "azure",
+            "docker",
+            "ec2",
+            "kubernetes",
+            "rds",
+            "s3"
+          ]
+        },
+        "scopeHighlights": [],
+        "assumptions": [
+          "http://ahex.co  |  sales@ahex.co.in",
+          "Data-driven  Pharmacy  Performance  Web-Platform   |   Proposal",
+          "Ahex  Technologies   |   Confidential",
+          "Ahex  Technologies  is  a  globally  recognized  software  development  company,  certi\ufb01ed  with  ISO  9001",
+          "Our  mission  is  to  empower  businesses  and  organizations  through  technology,  driving  innovation,",
+          "Capabilities  and  Expertise:",
+          "\u25cf  Web  and  Mobile  App  Development  and  Maintenance.  \u25cf  Web  and  Cloud  Hosting  \u25cf  Open  Source  CMS  and  E-commerce  \u25cf  AI-enabled  application  development  \u25cf  Microsoft  Technologies  \u25cf  UI/UX  Design  \u25cf  Dedicated  development  team   Industry  Expertise:",
+          "\u25cf  Education  &  Learning  \u25cf  Food  &  Hospitality  \u25cf  Health  &  Fitness  \u25cf  Finance  &  Marketing  \u25cf  Real  Estate  \u25cf  Retail  &  Ecommerce  \u25cf  Startups",
+          "Our  core  strengths  lie  in  our  comprehensive  service  offerings,  multi-platform  expertise,",
+          "Testimonial:  Our  commitment  to  excellence  is  re\ufb02ected  in  the  glowing  testimonials  from  our",
+          "on  our  Clutch pro\ufb01le.",
+          "http://ahex.co  |  sales@ahex.co.in"
+        ]
+      },
+      {
+        "projectName": "Fixify  Home  Services  Website  &  Mobile  App  Development  for   Fixify  Home  Services",
+        "industry": "Healthcare",
+        "score": 4.47,
+        "matchedCategories": [
+          "ai",
+          "core-platform",
+          "integrations",
+          "performance",
+          "reporting",
+          "security",
+          "ui"
+        ],
+        "matchedModules": [],
+        "matchedSignals": [
+          "api",
+          "authentication",
+          "dashboard",
+          "email",
+          "estimate",
+          "timeline"
+        ],
+        "matchedStack": [
+          "aws",
+          "postgresql",
+          "react"
+        ],
+        "referenceHours": 20,
+        "referenceStoryPoints": 8,
+        "complexityBand": "low",
+        "timelineWeeks": "22   -  24  Weeks",
+        "costUSD": 25000.0,
+        "teamRoles": [
+          "Devops",
+          "Project Manager"
+        ],
+        "techStack": {
+          "frontend": [
+            "next.js",
+            "react"
+          ],
+          "backend": [
+            "express",
+            "nest.js",
+            "node.js"
+          ],
+          "database": [
+            "postgresql",
+            "redis"
+          ],
+          "infrastructure": [
+            "aws",
+            "azure",
+            "docker",
+            "kubernetes",
+            "rds"
+          ]
+        },
+        "scopeHighlights": [],
+        "assumptions": [
+          "http://ahex.co  |  sales@ahex.co.in",
+          "Ahex  Technologies  is  a  globally  recognized  software  development  company,  certi\ufb01ed  with  ISO  9001",
+          "Our  mission  is  to  empower  businesses  and  organizations  through  technology,  driving  innovation,",
+          "Capabilities  and  Expertise:",
+          "\u25cf  Web  and  Mobile  App  Development  and  Maintenance.  \u25cf  Web  and  Cloud  Hosting  \u25cf  Open  Source  CMS  and  E-commerce  \u25cf  AI-enabled  application  development  \u25cf  Microsoft  Technologies  \u25cf  UI/UX  Design  \u25cf  Dedicated  development  team   Industry  Expertise:",
+          "\u25cf  Education  &  Learning  \u25cf  Food  &  Hospitality  \u25cf  Health  &  Fitness  \u25cf  Finance  &  Marketing  \u25cf  Real  Estate  \u25cf  Retail  &  Ecommerce  \u25cf  Startups",
+          "Our  core  strengths  lie  in  our  comprehensive  service  offerings,  multi-platform  expertise,",
+          "Testimonial:  Our  commitment  to  excellence  is  re\ufb02ected  in  the  glowing  testimonials  from  our",
+          "on  our  Clutch pro\ufb01le.",
+          "http://ahex.co  |  sales@ahex.co.in",
+          "On  behalf  of  Ahex  Technologies ,  we  are  pleased  to  present  this  proposal  for  the  design  and",
+          "Ahex  Technologies  understands  Fixify\u2019s  vision  of  building  a  modern,  scalable,  and  trust-driven  home"
+        ]
+      }
+    ],
+    "historicalEstimateNotes": "Historical guidance blended the current estimate with 3 similar benchmark project(s). Top match: LinkPay Platform MVP Development (Healthcare) with similarity 4.49. Source: trusted sales-team DOCX benchmarks.",
+    "benchmarkAdjustedHours": 643,
+    "benchmarkAdjustedStoryPoints": 115
+  },
+  "benchmarkMatches": [
+    {
+      "projectName": "LinkPay Platform MVP Development",
+      "industry": "Healthcare",
+      "score": 4.49,
+      "matchedCategories": [
+        "ai",
+        "core-platform",
+        "integrations",
+        "performance",
+        "reporting",
+        "security",
+        "ui"
+      ],
+      "matchedModules": [],
+      "matchedSignals": [
+        "api",
+        "authentication",
+        "dashboard",
+        "email",
+        "timeline"
+      ],
+      "matchedStack": [
+        "aws",
+        "postgresql",
+        "react"
+      ],
+      "referenceHours": 480,
+      "referenceStoryPoints": 80,
+      "complexityBand": "high",
+      "timelineWeeks": "",
+      "costUSD": null,
+      "teamRoles": [
+        "Devops",
+        "Project Manager",
+        "Qa Engineer"
+      ],
+      "techStack": {
+        "frontend": [
+          "next.js",
+          "react"
+        ],
+        "backend": [
+          "node.js"
+        ],
+        "database": [
+          "postgresql",
+          "redis"
+        ],
+        "infrastructure": [
+          "aws",
+          "rds"
+        ]
+      },
+      "scopeHighlights": [],
+      "assumptions": [
+        "Step 2 \u2014 Core Development (Weeks 3\u201310) \u2014 Parallel Tracks",
+        "Eight weeks of parallel-track development. Each module\u2019s backend and frontend tracks run concurrently against agreed API contracts. A module enters rolling QA as soon as its core functionality is complete \u2014 testing never waits for the full build.",
+        "Step 3 \u2014 Integration QA, UAT & Soft Launch (Weeks 11\u201312)",
+        "All modules have individually passed rolling QA by Week 10. Weeks 11\u201312 deliver full integration testing, client UAT on the assembled platform, security hardening, and controlled soft launch.",
+        "MVP 1 Launch Gate: All items in MVP Readiness Manual 9.4 must be verified before any corridor opens to real users.",
+        "MVP 2 \u2014 8 Weeks (Commences After MVP 1 Pilot Sign-Off)",
+        "MVP 2 uses the same parallel-track model. Discovery is compressed to 1 week since the engineering baseline, Rapyd integration, and LaunchDarkly infrastructure are already in production. Four modules are developed in parallel across Weeks 2\u20136, with full regression, UAT, and GA launch in Weeks 7\u20138.",
+        "Step 1 \u2014 Discovery & Planning (Week 1)",
+        "Step 2 \u2014 Core Development (Weeks 2\u20136) \u2014 Parallel Tracks",
+        "Step 3 \u2014 Full QA, UAT & GA Launch (Weeks 7\u20138)",
+        "The following dedicated in-house team will be assigned exclusively to the LinkPay project. All team members are direct Ahex Technologies employees \u2014 no subcontracting.",
+        "Communication: Monday\u2013Friday 9:30 AM \u2013 5:30 PM IST (overlap with client time zone arranged per milestone needs). Responses within 24 business hours. Bi-weekly sprint reviews via Zoom plus ad hoc sessions as needed. 24/7 incident response during soft launch and pilot periods."
+      ]
+    },
+    {
+      "projectName": "Data-driven  Pharmacy  Performance  Web-Platform",
+      "industry": "Healthcare",
+      "score": 4.47,
+      "matchedCategories": [
+        "ai",
+        "core-platform",
+        "integrations",
+        "performance",
+        "reporting",
+        "security",
+        "ui"
+      ],
+      "matchedModules": [],
+      "matchedSignals": [
+        "api",
+        "authentication",
+        "dashboard",
+        "email",
+        "estimate",
+        "timeline"
+      ],
+      "matchedStack": [
+        "aws",
+        "django",
+        "fastapi",
+        "postgresql",
+        "python",
+        "react"
+      ],
+      "referenceHours": 20,
+      "referenceStoryPoints": 8,
+      "complexityBand": "low",
+      "timelineWeeks": "10  -  12  Weeks",
+      "costUSD": 18200.0,
+      "teamRoles": [
+        "Devops",
+        "Project Manager"
+      ],
+      "techStack": {
+        "frontend": [
+          "next.js",
+          "react"
+        ],
+        "backend": [
+          "django",
+          "express",
+          "fastapi",
+          "nest.js",
+          "node.js",
+          "python"
+        ],
+        "database": [
+          "postgresql",
+          "redis"
+        ],
+        "infrastructure": [
+          "aws",
+          "azure",
+          "docker",
+          "ec2",
+          "kubernetes",
+          "rds",
+          "s3"
+        ]
+      },
+      "scopeHighlights": [],
+      "assumptions": [
+        "http://ahex.co  |  sales@ahex.co.in",
+        "Data-driven  Pharmacy  Performance  Web-Platform   |   Proposal",
+        "Ahex  Technologies   |   Confidential",
+        "Ahex  Technologies  is  a  globally  recognized  software  development  company,  certi\ufb01ed  with  ISO  9001",
+        "Our  mission  is  to  empower  businesses  and  organizations  through  technology,  driving  innovation,",
+        "Capabilities  and  Expertise:",
+        "\u25cf  Web  and  Mobile  App  Development  and  Maintenance.  \u25cf  Web  and  Cloud  Hosting  \u25cf  Open  Source  CMS  and  E-commerce  \u25cf  AI-enabled  application  development  \u25cf  Microsoft  Technologies  \u25cf  UI/UX  Design  \u25cf  Dedicated  development  team   Industry  Expertise:",
+        "\u25cf  Education  &  Learning  \u25cf  Food  &  Hospitality  \u25cf  Health  &  Fitness  \u25cf  Finance  &  Marketing  \u25cf  Real  Estate  \u25cf  Retail  &  Ecommerce  \u25cf  Startups",
+        "Our  core  strengths  lie  in  our  comprehensive  service  offerings,  multi-platform  expertise,",
+        "Testimonial:  Our  commitment  to  excellence  is  re\ufb02ected  in  the  glowing  testimonials  from  our",
+        "on  our  Clutch pro\ufb01le.",
+        "http://ahex.co  |  sales@ahex.co.in"
+      ]
+    },
+    {
+      "projectName": "Fixify  Home  Services  Website  &  Mobile  App  Development  for   Fixify  Home  Services",
+      "industry": "Healthcare",
+      "score": 4.47,
+      "matchedCategories": [
+        "ai",
+        "core-platform",
+        "integrations",
+        "performance",
+        "reporting",
+        "security",
+        "ui"
+      ],
+      "matchedModules": [],
+      "matchedSignals": [
+        "api",
+        "authentication",
+        "dashboard",
+        "email",
+        "estimate",
+        "timeline"
+      ],
+      "matchedStack": [
+        "aws",
+        "postgresql",
+        "react"
+      ],
+      "referenceHours": 20,
+      "referenceStoryPoints": 8,
+      "complexityBand": "low",
+      "timelineWeeks": "22   -  24  Weeks",
+      "costUSD": 25000.0,
+      "teamRoles": [
+        "Devops",
+        "Project Manager"
+      ],
+      "techStack": {
+        "frontend": [
+          "next.js",
+          "react"
+        ],
+        "backend": [
+          "express",
+          "nest.js",
+          "node.js"
+        ],
+        "database": [
+          "postgresql",
+          "redis"
+        ],
+        "infrastructure": [
+          "aws",
+          "azure",
+          "docker",
+          "kubernetes",
+          "rds"
+        ]
+      },
+      "scopeHighlights": [],
+      "assumptions": [
+        "http://ahex.co  |  sales@ahex.co.in",
+        "Ahex  Technologies  is  a  globally  recognized  software  development  company,  certi\ufb01ed  with  ISO  9001",
+        "Our  mission  is  to  empower  businesses  and  organizations  through  technology,  driving  innovation,",
+        "Capabilities  and  Expertise:",
+        "\u25cf  Web  and  Mobile  App  Development  and  Maintenance.  \u25cf  Web  and  Cloud  Hosting  \u25cf  Open  Source  CMS  and  E-commerce  \u25cf  AI-enabled  application  development  \u25cf  Microsoft  Technologies  \u25cf  UI/UX  Design  \u25cf  Dedicated  development  team   Industry  Expertise:",
+        "\u25cf  Education  &  Learning  \u25cf  Food  &  Hospitality  \u25cf  Health  &  Fitness  \u25cf  Finance  &  Marketing  \u25cf  Real  Estate  \u25cf  Retail  &  Ecommerce  \u25cf  Startups",
+        "Our  core  strengths  lie  in  our  comprehensive  service  offerings,  multi-platform  expertise,",
+        "Testimonial:  Our  commitment  to  excellence  is  re\ufb02ected  in  the  glowing  testimonials  from  our",
+        "on  our  Clutch pro\ufb01le.",
+        "http://ahex.co  |  sales@ahex.co.in",
+        "On  behalf  of  Ahex  Technologies ,  we  are  pleased  to  present  this  proposal  for  the  design  and",
+        "Ahex  Technologies  understands  Fixify\u2019s  vision  of  building  a  modern,  scalable,  and  trust-driven  home"
+      ]
+    }
+  ],
+  "llmNotes": {
+    "used": true,
+    "model": "gpt-5-nano",
+    "nlpUsed": true,
+    "nlpSummary": {
+      "sentenceCount": 23,
+      "candidateRequirementCount": 13,
+      "candidateRequirements": [
+        {
+          "statement": "\ud83e\udde0 PROJECT OVERVIEW\nAllwin Rx Buying Group currently supports approximately 400 independent pharmacy members.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "support"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "all"
+          ]
+        },
+        {
+          "statement": "We are seeking to build a new, modern web-based platform to:\n\u2022\tCentralize pharmacy purchase data\n\u2022\tProvide performance visibility (GCR%, rebates, etc.)",
+          "requirementTypeHint": "non-functional",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [
+            "performance"
+          ],
+          "ambiguitySignals": [
+            "etc"
+          ]
+        },
+        {
+          "statement": "\u2022\tEnable role-based access for different stakeholders\n\u2022\tReplace manual tracking and Excel-based workflows\nThis system will be a data-driven web application (not a static website).",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "\ud83c\udfaf OBJECTIVE\nThe primary objectives of the platform are:\n\u2022\tProvide daily visibility into pharmacy purchase performance\n\u2022\tTrack and display GCR% (Generic Compliance Ratio)\n\u2022\tHelp pharmacies understand rebate tiers and optimization opportunities\n\u2022\tEnable role-based access for different business users\n\u2022\tCentralize all operational data into a single platform\n3.",
+          "requirementTypeHint": "non-functional",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [
+            "performance",
+            "compliance"
+          ],
+          "ambiguitySignals": [
+            "all"
+          ]
+        },
+        {
+          "statement": "o\tPurchase values\no\tGCR%\n\nRequirements:\n\u2022\tAbility to upload and process daily Excel files\n\u2022\tMap data to:\no\tPharmacy\no\tAccount number(s)\n\u2022\tStore and display updated data daily\n3.2 Monthly Rebate Data\n\u2022\tReceived monthly (15th\u201316th)\n\u2022\tFormat: Excel file\n\u2022\tRepresents previous month rebate data\nRequirements:\n\u2022\tUpload and process rebate file\n\u2022\tDisplay rebate values per:\no\tPharmacy\no\tVolume group\n\u2022\tSupport custom calculation logic for one specific volume group (internal calculation)\n4.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "support",
+            "upload"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "\ud83d\udc65 USER ROLES & ACCESS CONTROL\nThe system must support strict role-based access control:\n4.1 Pharmacy Users\n\u2022\tAccess only their own data\n\u2022\tIf multiple accounts:\no\tView individual account data\no\tOption to view combined data across accounts\n________________________________________\n4.2 Volume Group Users\n\u2022\tAccess data for all pharmacies within their group\n________________________________________\n4.3 Allwin Sales Users\n\u2022\tAccess only pharmacies/accounts they have onboarded\n4.4 Allwin Users\n\u2022\tAccess all data except admin fee-related data\n________________________________________\n4.5 Allwin Admin Users (2 users)\n\u2022\tFull access:\no\tAll data\no\tUser management\no\tFile uploads\no\tPermissions\no\tSystem configuration\n5.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "support",
+            "upload"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "all"
+          ]
+        },
+        {
+          "statement": "\ud83d\udd11 CORE FEATURES\n5.1 Dashboard\n\u2022\tDisplay:\no\tPurchase data (MTD)\no\tCategory breakdown (Brand/Generic/Rx)\no\tGCR%\n\u2022\tVisual charts and summaries\n\n5.2 Account Handling\n\u2022\tSupport multiple accounts per pharmacy\n\u2022\tFeatures:\no\tAccount-level view\no\tCombined account view\no\tAccount selector within same login\n5.3 GCR% Tracking & Visualization\n\u2022\tDisplay current GCR%\n\u2022\tShow:\no\tGCR calculation logic\no\tTier thresholds (up to ~20%)\no\tRebate impact per tier\n\u2022\tVisual representation (progress bars / charts)\n5.4 Rebate Module\n\u2022\tDisplay monthly rebates\n\u2022\tSupport:\no\tStandard vendor-provided data\no\tCustom calculation for specific volume group\n5.5 Data Upload System\n\u2022\tAdmin upload interface for:\no\tDaily files\no\tMonthly rebate files\nMust include:\n\u2022\tFile validation (format, missing fields)\n\u2022\tError handling and feedback\n\u2022\tUpload logs/history\n5.6 Price Request Form\n\u2022\tAvailable to:\no\tPharmacy users\no\tVolume group users\nFeatures:\n\u2022\tForm submission\n\u2022\tFile upload support:\no\tImages\no\tPDFs\no\tDocuments\n\u2022\tAdmin visibility of submissions\n5.7 Admin Dashboard\n\u2022\tGrid-based data view\n\u2022\tManage:\no\tPharmacies\no\tAccounts\no\tVolume groups\no\tUser roles & permissions\n\u2022\tUpload and manage data files\n\n6.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "support",
+            "login",
+            "dashboard",
+            "upload"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "\ud83d\udcca MASTER DATA MANAGEMENT\nSystem should support structured input for:\n\u2022\tPharmacy data\n\u2022\tAccount mappings\n\u2022\tVolume groups\n\u2022\tPharmacies under volume groups\n\u2022\tSales onboarding data\n(Note: These are separate from daily/monthly uploaded files)\n7.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "support",
+            "upload"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "\u2699\ufe0f TECHNICAL REQUIREMENTS\nPreferred Stack:\n\u2022\tBackend: Python (Django or FastAPI)\n\u2022\tFrontend: React.js (or equivalent modern framework)\n\u2022\tDatabase: PostgreSQL\n\u2022\tHosting: AWS (EC2, RDS, S3)\nMust Have:\n\u2022\tScalable architecture\n\u2022\tAPI-driven backend\n\u2022\tModular codebase\n\u2022\tSecure authentication system\n\n9.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "fast",
+            "scalable"
+          ]
+        },
+        {
+          "statement": "\ud83d\udce6 DELIVERABLES\nVendor must provide:\n\u2022\tFully functional web application\n\u2022\tSource code (Git repository)\n\u2022\tDeployment setup\n\u2022\tBasic documentation\n\u2022\tPost-launch support plan\n14.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "support"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "\u23f1\ufe0f TIMELINE\nVendors should provide:\n\u2022\tEstimated timeline for MVP\n\u2022\tPhase-wise breakdown\n15.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "estimate"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "\ud83d\udcb0 PROPOSAL REQUIREMENTS\nPlease include:\n\u2022\tCost estimate (with breakdown)\n\u2022\tTimeline\n\u2022\tTech stack confirmation/recommendation\n\u2022\tRelevant experience (data-driven platforms preferred)\n\u2022\tTeam structure\n\u2022\tSupport & maintenance plan\n16.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "support",
+            "estimate"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "\u26a0\ufe0f IMPORTANT CONSIDERATIONS\n\u2022\tThis is a data-intensive application, not a basic website\n\u2022\tExperience with Excel data processing and dashboards is critical\n\u2022\tSystem must be designed for future scalability and flexibility\n\u2022\tBusiness rules (e.g., GCR%, rebates) may evolve over time",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "dashboard"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "future"
+          ]
+        }
+      ],
+      "sentenceSignals": [
+        {
+          "sentence": "WEBSITE DEVELOPMENT REQUIREMENT DOCUMENT\n1.",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "\ud83e\udde0 PROJECT OVERVIEW\nAllwin Rx Buying Group currently supports approximately 400 independent pharmacy members.",
+          "functionalSignals": [
+            "support"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "all"
+          ]
+        },
+        {
+          "sentence": "Each pharmacy operates under a primary vendor relationship and performs daily purchases through vendor platforms.",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "We are seeking to build a new, modern web-based platform to:\n\u2022\tCentralize pharmacy purchase data\n\u2022\tProvide performance visibility (GCR%, rebates, etc.)",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [
+            "performance"
+          ],
+          "ambiguitySignals": [
+            "etc"
+          ]
+        },
+        {
+          "sentence": "\u2022\tEnable role-based access for different stakeholders\n\u2022\tReplace manual tracking and Excel-based workflows\nThis system will be a data-driven web application (not a static website).",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "2.",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "\ud83c\udfaf OBJECTIVE\nThe primary objectives of the platform are:\n\u2022\tProvide daily visibility into pharmacy purchase performance\n\u2022\tTrack and display GCR% (Generic Compliance Ratio)\n\u2022\tHelp pharmacies understand rebate tiers and optimization opportunities\n\u2022\tEnable role-based access for different business users\n\u2022\tCentralize all operational data into a single platform\n3.",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [
+            "performance",
+            "compliance"
+          ],
+          "ambiguitySignals": [
+            "all"
+          ]
+        },
+        {
+          "sentence": "\ud83d\udcca DATA SOURCES & PROCESSING\n3.1 Daily Purchase Data\n\u2022\tReceived daily at 10 AM via email\n\u2022\tFormat: Excel file\n\u2022\tData type: Month-to-date (MTD) purchase data\n\u2022\tIncludes:\no\tPharmacy accounts\no\tDrug categories (Brand, Generic, Rx, etc.)",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "etc"
+          ]
+        },
+        {
+          "sentence": "o\tPurchase values\no\tGCR%\n\nRequirements:\n\u2022\tAbility to upload and process daily Excel files\n\u2022\tMap data to:\no\tPharmacy\no\tAccount number(s)\n\u2022\tStore and display updated data daily\n3.2 Monthly Rebate Data\n\u2022\tReceived monthly (15th\u201316th)\n\u2022\tFormat: Excel file\n\u2022\tRepresents previous month rebate data\nRequirements:\n\u2022\tUpload and process rebate file\n\u2022\tDisplay rebate values per:\no\tPharmacy\no\tVolume group\n\u2022\tSupport custom calculation logic for one specific volume group (internal calculation)\n4.",
+          "functionalSignals": [
+            "support",
+            "upload"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "\ud83d\udc65 USER ROLES & ACCESS CONTROL\nThe system must support strict role-based access control:\n4.1 Pharmacy Users\n\u2022\tAccess only their own data\n\u2022\tIf multiple accounts:\no\tView individual account data\no\tOption to view combined data across accounts\n________________________________________\n4.2 Volume Group Users\n\u2022\tAccess data for all pharmacies within their group\n________________________________________\n4.3 Allwin Sales Users\n\u2022\tAccess only pharmacies/accounts they have onboarded\n4.4 Allwin Users\n\u2022\tAccess all data except admin fee-related data\n________________________________________\n4.5 Allwin Admin Users (2 users)\n\u2022\tFull access:\no\tAll data\no\tUser management\no\tFile uploads\no\tPermissions\no\tSystem configuration\n5.",
+          "functionalSignals": [
+            "support",
+            "upload"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "all"
+          ]
+        },
+        {
+          "sentence": "\ud83d\udd11 CORE FEATURES\n5.1 Dashboard\n\u2022\tDisplay:\no\tPurchase data (MTD)\no\tCategory breakdown (Brand/Generic/Rx)\no\tGCR%\n\u2022\tVisual charts and summaries\n\n5.2 Account Handling\n\u2022\tSupport multiple accounts per pharmacy\n\u2022\tFeatures:\no\tAccount-level view\no\tCombined account view\no\tAccount selector within same login\n5.3 GCR% Tracking & Visualization\n\u2022\tDisplay current GCR%\n\u2022\tShow:\no\tGCR calculation logic\no\tTier thresholds (up to ~20%)\no\tRebate impact per tier\n\u2022\tVisual representation (progress bars / charts)\n5.4 Rebate Module\n\u2022\tDisplay monthly rebates\n\u2022\tSupport:\no\tStandard vendor-provided data\no\tCustom calculation for specific volume group\n5.5 Data Upload System\n\u2022\tAdmin upload interface for:\no\tDaily files\no\tMonthly rebate files\nMust include:\n\u2022\tFile validation (format, missing fields)\n\u2022\tError handling and feedback\n\u2022\tUpload logs/history\n5.6 Price Request Form\n\u2022\tAvailable to:\no\tPharmacy users\no\tVolume group users\nFeatures:\n\u2022\tForm submission\n\u2022\tFile upload support:\no\tImages\no\tPDFs\no\tDocuments\n\u2022\tAdmin visibility of submissions\n5.7 Admin Dashboard\n\u2022\tGrid-based data view\n\u2022\tManage:\no\tPharmacies\no\tAccounts\no\tVolume groups\no\tUser roles & permissions\n\u2022\tUpload and manage data files\n\n6.",
+          "functionalSignals": [
+            "support",
+            "login",
+            "dashboard",
+            "upload"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "\ud83d\udcca MASTER DATA MANAGEMENT\nSystem should support structured input for:\n\u2022\tPharmacy data\n\u2022\tAccount mappings\n\u2022\tVolume groups\n\u2022\tPharmacies under volume groups\n\u2022\tSales onboarding data\n(Note: These are separate from daily/monthly uploaded files)\n7.",
+          "functionalSignals": [
+            "support",
+            "upload"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "\ud83c\udfa8 UI/UX REQUIREMENTS\n\u2022\tModern, clean dashboard interface\n\u2022\tEasy navigation for non-technical users\n\u2022\tResponsive design:\no\tLaptop (primary)\no\tTablet (required)\n\u2022\tScalable UI for future enhancements\n\n8.",
+          "functionalSignals": [
+            "dashboard"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "future",
+            "scalable"
+          ]
+        },
+        {
+          "sentence": "\u2699\ufe0f TECHNICAL REQUIREMENTS\nPreferred Stack:\n\u2022\tBackend: Python (Django or FastAPI)\n\u2022\tFrontend: React.js (or equivalent modern framework)\n\u2022\tDatabase: PostgreSQL\n\u2022\tHosting: AWS (EC2, RDS, S3)\nMust Have:\n\u2022\tScalable architecture\n\u2022\tAPI-driven backend\n\u2022\tModular codebase\n\u2022\tSecure authentication system\n\n9.",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "fast",
+            "scalable"
+          ]
+        },
+        {
+          "sentence": "\ud83d\udd10 SECURITY REQUIREMENTS\n\u2022\tRole-based access control\n\u2022\tData isolation per user type\n\u2022\tSecure file handling\n\u2022\tHTTPS encryption\n\u2022\tAudit logs for uploads and actions\n________________________________________\n10.",
+          "functionalSignals": [
+            "upload"
+          ],
+          "nonFunctionalSignals": [
+            "security",
+            "audit",
+            "encryption"
+          ],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "\ud83d\udcc8 PERFORMANCE EXPECTATIONS\n\u2022\tEfficient handling of large Excel datasets\n\u2022\tFast dashboard loading (<3 seconds preferred)\n\u2022\tOptimized database queries\n\n11.",
+          "functionalSignals": [
+            "dashboard"
+          ],
+          "nonFunctionalSignals": [
+            "performance"
+          ],
+          "ambiguitySignals": [
+            "fast"
+          ]
+        },
+        {
+          "sentence": "\ud83d\ude80 FUTURE SCOPE\n\u2022\tMobile application (iOS & Android)\n\u2022\tAPI integrations with vendor platforms\n\u2022\tAutomated email ingestion (auto-processing files)\n\u2022\tAdvanced analytics & forecasting\n\u2022\tNotification system (alerts for GCR thresholds, etc.)",
+          "functionalSignals": [
+            "ingest"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "etc",
+            "future"
+          ]
+        },
+        {
+          "sentence": "12.",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "\ud83c\udf10 INFRASTRUCTURE NOTE\n\u2022\tDomain is already available\n\u2022\tSSL certificate is already available\n\u2022\tHosting setup can be:\no\tManaged by vendor OR\no\tIntegrated into existing infrastructure\n\n\n\n13.",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "\ud83d\udce6 DELIVERABLES\nVendor must provide:\n\u2022\tFully functional web application\n\u2022\tSource code (Git repository)\n\u2022\tDeployment setup\n\u2022\tBasic documentation\n\u2022\tPost-launch support plan\n14.",
+          "functionalSignals": [
+            "support"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "\u23f1\ufe0f TIMELINE\nVendors should provide:\n\u2022\tEstimated timeline for MVP\n\u2022\tPhase-wise breakdown\n15.",
+          "functionalSignals": [
+            "estimate"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "\ud83d\udcb0 PROPOSAL REQUIREMENTS\nPlease include:\n\u2022\tCost estimate (with breakdown)\n\u2022\tTimeline\n\u2022\tTech stack confirmation/recommendation\n\u2022\tRelevant experience (data-driven platforms preferred)\n\u2022\tTeam structure\n\u2022\tSupport & maintenance plan\n16.",
+          "functionalSignals": [
+            "support",
+            "estimate"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "\u26a0\ufe0f IMPORTANT CONSIDERATIONS\n\u2022\tThis is a data-intensive application, not a basic website\n\u2022\tExperience with Excel data processing and dashboards is critical\n\u2022\tSystem must be designed for future scalability and flexibility\n\u2022\tBusiness rules (e.g., GCR%, rebates) may evolve over time",
+          "functionalSignals": [
+            "dashboard"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "future"
+          ]
+        }
+      ],
+      "ambiguitySignals": [
+        "All",
+        "FUTURE",
+        "Fast",
+        "Scalable",
+        "all",
+        "etc",
+        "fast",
+        "future",
+        "scalable"
+      ],
+      "domainSignals": [
+        "api",
+        "authentication",
+        "dashboard",
+        "email",
+        "estimate",
+        "timeline"
+      ],
+      "functionalSignals": [
+        "dashboard",
+        "estimate",
+        "ingest",
+        "login",
+        "support",
+        "upload"
+      ],
+      "nonFunctionalSignals": [
+        "audit",
+        "compliance",
+        "encryption",
+        "performance",
+        "security"
+      ],
+      "used": true,
+      "pipeline": "spacy-blank-en-sentencizer"
+    },
+    "ambiguities": [
+      "Exact GCR% calculation logic and rebate tier definitions may evolve over time.",
+      "Future scope items (mobile app, additional integrations) are not defined for MVP.",
+      "Admin fee-related data access restrictions require clarification across roles.",
+      "Data retention, archival policies, and data lifecycle are not specified.",
+      "Exact data formats and mappings for daily/monthly Excel files may require standardization."
+    ],
+    "assumptions": [
+      "Excel files will be provided in standard, machine-readable formats with consistent headers.",
+      "Web-based access via standard browsers; no offline mode is required for MVP.",
+      "Vendors will deliver MVP with daily and monthly upload capabilities and RBAC enabled from day one.",
+      "AWS hosting coverage is sufficient; no on-prem infrastructure is assumed for MVP.",
+      "Domain and SSL are pre-provisioned and maintained by the vendor or client."
+    ],
+    "error": ""
+  },
+  "scopeSummary": {
+    "projectName": "inline-input",
+    "source": "C:\\Users\\Ahex_Tech\\OneDrive\\Documents\\FirstNode\\storage\\projects\\10\\inline-input.txt",
+    "totalRequirements": 32,
+    "totalUserStories": 32,
+    "totalEstimatedHours": 1109,
+    "totalEstimatedPersonWeeks": 27.7,
+    "projectedDurationWeeks": 16,
+    "confidenceScore": 85
+  }
+}

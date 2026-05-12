@@ -1,0 +1,1339 @@
+{
+  "input": {
+    "source": "C:\\Users\\Ahex_Tech\\OneDrive\\Documents\\FirstNode\\samples\\discovery-session.txt",
+    "sourceType": ".txt",
+    "title": "discovery-session.txt",
+    "raw": "- The platform must ingest meeting transcripts, emailed notes, requirement documents, and reference URLs into a single workspace.\n- The system should extract functional requirements and non-functional requirements from stakeholder conversations automatically.\n- Users need AI-assisted classification of requirements into modules, features, integrations, UI, security, and performance.\n- The tool must convert approved requirements into user stories with acceptance criteria.\n- Estimation should recommend story points, hours, and person-weeks using benchmarked delivery patterns from historical projects.\n- The product should simulate sprint-wise timelines for agile teams and milestone-based plans for fixed-scope engagements.\n- Delivery managers need a resource planning view that recommends roles, team mix, and utilization by phase.\n- The solution must flag ambiguous or incomplete requirements and assign a confidence score to the estimate.\n- Enterprise customers require role-based access, audit logging, and secure handling of uploaded project artifacts.\n- Performance should support analysis of 500-page document sets with proposal-ready outputs in under 5 minutes.\n",
+    "lines": [
+      "- The platform must ingest meeting transcripts, emailed notes, requirement documents, and reference URLs into a single workspace.",
+      "- The system should extract functional requirements and non-functional requirements from stakeholder conversations automatically.",
+      "- Users need AI-assisted classification of requirements into modules, features, integrations, UI, security, and performance.",
+      "- The tool must convert approved requirements into user stories with acceptance criteria.",
+      "- Estimation should recommend story points, hours, and person-weeks using benchmarked delivery patterns from historical projects.",
+      "- The product should simulate sprint-wise timelines for agile teams and milestone-based plans for fixed-scope engagements.",
+      "- Delivery managers need a resource planning view that recommends roles, team mix, and utilization by phase.",
+      "- The solution must flag ambiguous or incomplete requirements and assign a confidence score to the estimate.",
+      "- Performance should support analysis of 500-page document sets with proposal-ready outputs in under 5 minutes."
+    ],
+    "nlp": {
+      "sentenceCount": 10,
+      "candidateRequirementCount": 9,
+      "candidateRequirements": [
+        {
+          "statement": "- The platform must ingest meeting transcripts, emailed notes, requirement documents, and reference URLs into a single workspace.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "ingest"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "- The system should extract functional requirements and non-functional requirements from stakeholder conversations automatically.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "extract"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "all"
+          ]
+        },
+        {
+          "statement": "- Users need AI-assisted classification of requirements into modules, features, integrations, UI, security, and performance.",
+          "requirementTypeHint": "non-functional",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [
+            "security",
+            "performance"
+          ],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "- The tool must convert approved requirements into user stories with acceptance criteria.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "approve"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "- Estimation should recommend story points, hours, and person-weeks using benchmarked delivery patterns from historical projects.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "- The product should simulate sprint-wise timelines for agile teams and milestone-based plans for fixed-scope engagements.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "- Delivery managers need a resource planning view that recommends roles, team mix, and utilization by phase.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "- The solution must flag ambiguous or incomplete requirements and assign a confidence score to the estimate.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "estimate"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "- Performance should support analysis of 500-page document sets with proposal-ready outputs in under 5 minutes.",
+          "requirementTypeHint": "non-functional",
+          "functionalSignals": [
+            "support"
+          ],
+          "nonFunctionalSignals": [
+            "performance"
+          ],
+          "ambiguitySignals": []
+        }
+      ],
+      "sentenceSignals": [
+        {
+          "sentence": "- The platform must ingest meeting transcripts, emailed notes, requirement documents, and reference URLs into a single workspace.",
+          "functionalSignals": [
+            "ingest"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "- The system should extract functional requirements and non-functional requirements from stakeholder conversations automatically.",
+          "functionalSignals": [
+            "extract"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "all"
+          ]
+        },
+        {
+          "sentence": "- Users need AI-assisted classification of requirements into modules, features, integrations, UI, security, and performance.",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [
+            "security",
+            "performance"
+          ],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "- The tool must convert approved requirements into user stories with acceptance criteria.",
+          "functionalSignals": [
+            "approve"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "- Estimation should recommend story points, hours, and person-weeks using benchmarked delivery patterns from historical projects.",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "- The product should simulate sprint-wise timelines for agile teams and milestone-based plans for fixed-scope engagements.",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "- Delivery managers need a resource planning view that recommends roles, team mix, and utilization by phase.",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "- The solution must flag ambiguous or incomplete requirements and assign a confidence score to the estimate.",
+          "functionalSignals": [
+            "estimate"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "- Enterprise customers require role-based access, audit logging, and secure handling of uploaded project artifacts.",
+          "functionalSignals": [
+            "upload"
+          ],
+          "nonFunctionalSignals": [
+            "audit"
+          ],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "- Performance should support analysis of 500-page document sets with proposal-ready outputs in under 5 minutes.",
+          "functionalSignals": [
+            "support"
+          ],
+          "nonFunctionalSignals": [
+            "performance"
+          ],
+          "ambiguitySignals": []
+        }
+      ],
+      "ambiguitySignals": [
+        "all"
+      ],
+      "domainSignals": [
+        "audit logging",
+        "estimate",
+        "resource planning"
+      ],
+      "functionalSignals": [
+        "approve",
+        "estimate",
+        "extract",
+        "ingest",
+        "support",
+        "upload"
+      ],
+      "nonFunctionalSignals": [
+        "audit",
+        "performance",
+        "security"
+      ],
+      "used": true,
+      "pipeline": "spacy-blank-en-sentencizer"
+    }
+  },
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "statement": "The platform must ingest meeting transcripts, emailed notes, requirement documents, and reference URLs into a single workspace.",
+      "type": "functional",
+      "category": "core-platform",
+      "module": "Content Ingestion",
+      "source": "discovery-session.txt"
+    },
+    {
+      "id": "REQ-002",
+      "statement": "The system should extract functional requirements and non-functional requirements from stakeholder conversations automatically.",
+      "type": "functional",
+      "category": "ai",
+      "module": "Requirement Extraction",
+      "source": "discovery-session.txt"
+    },
+    {
+      "id": "REQ-003",
+      "statement": "Users need AI-assisted classification of requirements into modules, features, integrations, UI, security, and performance.",
+      "type": "non-functional",
+      "category": "ai",
+      "module": "Requirement Classification",
+      "source": "discovery-session.txt"
+    },
+    {
+      "id": "REQ-004",
+      "statement": "The tool must convert approved requirements into user stories with acceptance criteria.",
+      "type": "functional",
+      "category": "core-platform",
+      "module": "User Story Generation",
+      "source": "discovery-session.txt"
+    },
+    {
+      "id": "REQ-005",
+      "statement": "Estimation should recommend story points, hours, and person-weeks using benchmarked delivery patterns from historical projects.",
+      "type": "functional",
+      "category": "core-platform",
+      "module": "Estimation",
+      "source": "discovery-session.txt"
+    },
+    {
+      "id": "REQ-006",
+      "statement": "The product should simulate sprint-wise timelines for agile teams and milestone-based plans for fixed-scope engagements.",
+      "type": "functional",
+      "category": "core-platform",
+      "module": "Planning Simulation",
+      "source": "discovery-session.txt"
+    },
+    {
+      "id": "REQ-007",
+      "statement": "Delivery managers need a resource planning view that recommends roles, team mix, and utilization by phase.",
+      "type": "functional",
+      "category": "core-platform",
+      "module": "Resource Planning",
+      "source": "discovery-session.txt"
+    },
+    {
+      "id": "REQ-008",
+      "statement": "The solution must flag ambiguous or incomplete requirements and assign a confidence score to the estimate.",
+      "type": "functional",
+      "category": "ai",
+      "module": "Ambiguity Detection & Confidence Scoring",
+      "source": "discovery-session.txt"
+    },
+    {
+      "id": "REQ-009",
+      "statement": "Performance should support analysis of 500-page document sets with proposal-ready outputs in under 5 minutes.",
+      "type": "non-functional",
+      "category": "performance",
+      "module": "Document Analysis Performance",
+      "source": "discovery-session.txt"
+    },
+    {
+      "id": "REQ-010",
+      "statement": "Enterprise customers require role-based access, audit logging, and secure handling of uploaded project artifacts.",
+      "type": "functional",
+      "category": "security",
+      "module": "RBAC & Audit Logging",
+      "source": "discovery-session.txt"
+    }
+  ],
+  "userStories": [
+    {
+      "id": "US-001",
+      "requirementId": "REQ-001",
+      "title": "The platform must ingest meeting transcripts, emailed notes, requirement documents, and reference URLs into a single workspace.",
+      "category": "core-platform",
+      "story": "As a project team, I want the system to ingest meeting transcripts, emailed notes, requirement documents, and reference URLs into a single workspace so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to ingest meeting transcripts, emailed notes, requirement documents, and reference URLs into a single workspace, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Content Ingestion for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-002",
+      "requirementId": "REQ-002",
+      "title": "The system should extract functional requirements and non-functional requirements from stakeholder conversations automatically.",
+      "category": "ai",
+      "story": "As a stakeholder, I want the system to extract functional requirements and non-functional requirements from stakeholder conversations automatically so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to extract functional requirements and non-functional requirements from stakeholder conversations automatically, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Requirement Extraction for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-003",
+      "requirementId": "REQ-003",
+      "title": "Users need AI-assisted classification of requirements into modules, features, integrations, UI, security, and performance.",
+      "category": "ai",
+      "story": "As a project team, I want the system to receive AI-assisted classification of requirements into modules, features, integrations, UI, security, and performance so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to receive AI-assisted classification of requirements into modules, features, integrations, UI, security, and performance, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Requirement Classification for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-004",
+      "requirementId": "REQ-004",
+      "title": "The tool must convert approved requirements into user stories with acceptance criteria.",
+      "category": "core-platform",
+      "story": "As a project team, I want the system to convert approved requirements into user stories with acceptance criteria so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to convert approved requirements into user stories with acceptance criteria, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under User Story Generation for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-005",
+      "requirementId": "REQ-005",
+      "title": "Estimation should recommend story points, hours, and person-weeks using benchmarked delivery patterns from historical projects.",
+      "category": "core-platform",
+      "story": "As a project team, I want the system to receive estimated story points, hours, and person-weeks using benchmarked delivery patterns from historical projects so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to receive estimated story points, hours, and person-weeks using benchmarked delivery patterns from historical projects, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Estimation for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-006",
+      "requirementId": "REQ-006",
+      "title": "The product should simulate sprint-wise timelines for agile teams and milestone-based plans for fixed-scope engagements.",
+      "category": "core-platform",
+      "story": "As a project team, I want the system to simulate sprint-wise timelines for agile teams and milestone-based plans for fixed-scope engagements so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to simulate sprint-wise timelines for agile teams and milestone-based plans for fixed-scope engagements, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Planning Simulation for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-007",
+      "requirementId": "REQ-007",
+      "title": "Delivery managers need a resource planning view that recommends roles, team mix, and utilization by phase.",
+      "category": "core-platform",
+      "story": "As a project team, I want the system to get a resource planning view that recommends roles, team mix, and utilization by phase so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to get a resource planning view that recommends roles, team mix, and utilization by phase, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Resource Planning for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-008",
+      "requirementId": "REQ-008",
+      "title": "The solution must flag ambiguous or incomplete requirements and assign a confidence score to the estimate.",
+      "category": "ai",
+      "story": "As a project team, I want the system to flag ambiguous or incomplete requirements and assign a confidence score to the estimate so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to flag ambiguous or incomplete requirements and assign a confidence score to the estimate, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Ambiguity Detection & Confidence Scoring for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-009",
+      "requirementId": "REQ-009",
+      "title": "Performance should support analysis of 500-page document sets with proposal-ready outputs in under 5 minutes.",
+      "category": "performance",
+      "story": "As a project team, I want the system to support analysis of 500-page document sets with proposal-ready outputs in under 5 minutes so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to support analysis of 500-page document sets with proposal-ready outputs in under 5 minutes, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under Document Analysis Performance for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    },
+    {
+      "id": "US-010",
+      "requirementId": "REQ-010",
+      "title": "Enterprise customers require role-based access, audit logging, and secure handling of uploaded project artifacts.",
+      "category": "security",
+      "story": "As a project team, I want the system to have role-based access, audit logging, and secure handling of uploaded project artifacts so that project scope and estimates are consistent.",
+      "acceptanceCriteria": [
+        "Given the input source is available, when the system is asked to have role-based access, audit logging, and secure handling of uploaded project artifacts, then the platform records the outcome in structured project scope data.",
+        "The result is tagged under RBAC & Audit Logging for traceability and downstream planning.",
+        "The requirement can be reviewed and adjusted before proposal export."
+      ]
+    }
+  ],
+  "moduleEstimates": [
+    {
+      "module": "Content Ingestion",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "storyPoints": 6,
+      "hours": 39,
+      "personWeeks": 1.0,
+      "baseHours": 36,
+      "baseStoryPoints": 6,
+      "calibrationFactor": 1.091
+    },
+    {
+      "module": "Requirement Extraction",
+      "categories": [
+        "ai"
+      ],
+      "requirementIds": [
+        "REQ-002"
+      ],
+      "storyPoints": 4,
+      "hours": 23,
+      "personWeeks": 0.6,
+      "baseHours": 18,
+      "baseStoryPoints": 3,
+      "calibrationFactor": 1.29
+    },
+    {
+      "module": "Requirement Classification",
+      "categories": [
+        "ai"
+      ],
+      "requirementIds": [
+        "REQ-003"
+      ],
+      "storyPoints": 14,
+      "hours": 85,
+      "personWeeks": 2.1,
+      "baseHours": 66,
+      "baseStoryPoints": 11,
+      "calibrationFactor": 1.29
+    },
+    {
+      "module": "User Story Generation",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-004"
+      ],
+      "storyPoints": 2,
+      "hours": 13,
+      "personWeeks": 0.3,
+      "baseHours": 12,
+      "baseStoryPoints": 2,
+      "calibrationFactor": 1.091
+    },
+    {
+      "module": "Estimation",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-005"
+      ],
+      "storyPoints": 3,
+      "hours": 20,
+      "personWeeks": 0.5,
+      "baseHours": 18,
+      "baseStoryPoints": 3,
+      "calibrationFactor": 1.091
+    },
+    {
+      "module": "Planning Simulation",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-006"
+      ],
+      "storyPoints": 3,
+      "hours": 20,
+      "personWeeks": 0.5,
+      "baseHours": 18,
+      "baseStoryPoints": 3,
+      "calibrationFactor": 1.091
+    },
+    {
+      "module": "Resource Planning",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-007"
+      ],
+      "storyPoints": 3,
+      "hours": 20,
+      "personWeeks": 0.5,
+      "baseHours": 18,
+      "baseStoryPoints": 3,
+      "calibrationFactor": 1.091
+    },
+    {
+      "module": "Ambiguity Detection & Confidence Scoring",
+      "categories": [
+        "ai"
+      ],
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "storyPoints": 5,
+      "hours": 31,
+      "personWeeks": 0.8,
+      "baseHours": 24,
+      "baseStoryPoints": 4,
+      "calibrationFactor": 1.29
+    },
+    {
+      "module": "Document Analysis Performance",
+      "categories": [
+        "performance"
+      ],
+      "requirementIds": [
+        "REQ-009"
+      ],
+      "storyPoints": 4,
+      "hours": 21,
+      "personWeeks": 0.5,
+      "baseHours": 18,
+      "baseStoryPoints": 3,
+      "calibrationFactor": 1.141
+    },
+    {
+      "module": "RBAC & Audit Logging",
+      "categories": [
+        "security"
+      ],
+      "requirementIds": [
+        "REQ-010"
+      ],
+      "storyPoints": 2,
+      "hours": 14,
+      "personWeeks": 0.3,
+      "baseHours": 12,
+      "baseStoryPoints": 2,
+      "calibrationFactor": 1.191
+    }
+  ],
+  "baseModuleEstimates": [
+    {
+      "module": "Content Ingestion",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-001"
+      ],
+      "storyPoints": 6,
+      "hours": 36,
+      "personWeeks": 0.9
+    },
+    {
+      "module": "Requirement Extraction",
+      "categories": [
+        "ai"
+      ],
+      "requirementIds": [
+        "REQ-002"
+      ],
+      "storyPoints": 3,
+      "hours": 18,
+      "personWeeks": 0.5
+    },
+    {
+      "module": "Requirement Classification",
+      "categories": [
+        "ai"
+      ],
+      "requirementIds": [
+        "REQ-003"
+      ],
+      "storyPoints": 11,
+      "hours": 66,
+      "personWeeks": 1.6
+    },
+    {
+      "module": "User Story Generation",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-004"
+      ],
+      "storyPoints": 2,
+      "hours": 12,
+      "personWeeks": 0.3
+    },
+    {
+      "module": "Estimation",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-005"
+      ],
+      "storyPoints": 3,
+      "hours": 18,
+      "personWeeks": 0.5
+    },
+    {
+      "module": "Planning Simulation",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-006"
+      ],
+      "storyPoints": 3,
+      "hours": 18,
+      "personWeeks": 0.5
+    },
+    {
+      "module": "Resource Planning",
+      "categories": [
+        "core-platform"
+      ],
+      "requirementIds": [
+        "REQ-007"
+      ],
+      "storyPoints": 3,
+      "hours": 18,
+      "personWeeks": 0.5
+    },
+    {
+      "module": "Ambiguity Detection & Confidence Scoring",
+      "categories": [
+        "ai"
+      ],
+      "requirementIds": [
+        "REQ-008"
+      ],
+      "storyPoints": 4,
+      "hours": 24,
+      "personWeeks": 0.6
+    },
+    {
+      "module": "Document Analysis Performance",
+      "categories": [
+        "performance"
+      ],
+      "requirementIds": [
+        "REQ-009"
+      ],
+      "storyPoints": 3,
+      "hours": 18,
+      "personWeeks": 0.5
+    },
+    {
+      "module": "RBAC & Audit Logging",
+      "categories": [
+        "security"
+      ],
+      "requirementIds": [
+        "REQ-010"
+      ],
+      "storyPoints": 2,
+      "hours": 12,
+      "personWeeks": 0.3
+    }
+  ],
+  "estimateCalibration": {
+    "applied": true,
+    "baseHours": 240,
+    "benchmarkAdjustedHours": 216,
+    "benchmarkScale": 0.9,
+    "nonFunctionalFactor": 1.05,
+    "ambiguityFactor": 1.05,
+    "categoryFactors": {
+      "Content Ingestion": 1.1,
+      "Requirement Extraction": 1.3,
+      "Requirement Classification": 1.3,
+      "User Story Generation": 1.1,
+      "Estimation": 1.1,
+      "Planning Simulation": 1.1,
+      "Resource Planning": 1.1,
+      "Ambiguity Detection & Confidence Scoring": 1.3,
+      "Document Analysis Performance": 1.15,
+      "RBAC & Audit Logging": 1.2
+    }
+  },
+  "timeline": {
+    "sprintVelocity": 24,
+    "projectedDurationWeeks": 4,
+    "sprintPlan": [
+      {
+        "sprint": 1,
+        "objective": "Foundation, ingestion, and discovery workflows",
+        "plannedModules": [
+          {
+            "module": "Requirement Classification",
+            "allocatedStoryPoints": 14
+          },
+          {
+            "module": "Content Ingestion",
+            "allocatedStoryPoints": 6
+          },
+          {
+            "module": "Requirement Extraction",
+            "allocatedStoryPoints": 4
+          }
+        ],
+        "capacityStoryPoints": 24
+      },
+      {
+        "sprint": 2,
+        "objective": "Delivery increment 2",
+        "plannedModules": [
+          {
+            "module": "Ambiguity Detection & Confidence Scoring",
+            "allocatedStoryPoints": 5
+          },
+          {
+            "module": "Document Analysis Performance",
+            "allocatedStoryPoints": 4
+          },
+          {
+            "module": "Estimation",
+            "allocatedStoryPoints": 3
+          },
+          {
+            "module": "Planning Simulation",
+            "allocatedStoryPoints": 3
+          },
+          {
+            "module": "Resource Planning",
+            "allocatedStoryPoints": 3
+          },
+          {
+            "module": "User Story Generation",
+            "allocatedStoryPoints": 2
+          },
+          {
+            "module": "RBAC & Audit Logging",
+            "allocatedStoryPoints": 2
+          }
+        ],
+        "capacityStoryPoints": 24
+      }
+    ]
+  },
+  "resourcePlan": [
+    {
+      "role": "Product / Business Analyst",
+      "allocation": "1.0 FTE",
+      "focus": "Requirement refinement, acceptance criteria, ambiguity removal"
+    },
+    {
+      "role": "AI / NLP Engineer",
+      "allocation": "1.0 FTE",
+      "focus": "Extraction, classification, confidence scoring"
+    },
+    {
+      "role": "Backend Engineer",
+      "allocation": "2.0 FTE",
+      "focus": "Ingestion pipelines, estimation services, integrations"
+    },
+    {
+      "role": "Frontend Engineer",
+      "allocation": "0.5 FTE",
+      "focus": "Review workspace, dashboards, export surfaces"
+    },
+    {
+      "role": "QA / Test Engineer",
+      "allocation": "1.0 FTE",
+      "focus": "Requirement traceability, workflow validation, regression coverage"
+    },
+    {
+      "role": "Security Architect",
+      "allocation": "0.5 FTE",
+      "focus": "RBAC, audit, compliance, data governance"
+    }
+  ],
+  "risks": [
+    {
+      "requirementId": "REQ-002",
+      "severity": "medium",
+      "risk": "May imply very broad coverage without clear constraints.",
+      "mitigation": "Clarify release boundaries and turn vague language into testable acceptance criteria."
+    },
+    {
+      "requirementId": "LLM",
+      "severity": "medium",
+      "risk": "Ambiguity signals present in source text; some requirements may be scoped differently for enterprise versus standard customers.",
+      "mitigation": "Clarify this ambiguity with stakeholders before locking the scope baseline."
+    }
+  ],
+  "confidenceScore": 92,
+  "analysisProvider": "openai",
+  "historicalEstimateGuidance": {
+    "estimateMethod": "historical-guided",
+    "benchmarkMatches": [
+      {
+        "projectName": "Project Proposal For:",
+        "industry": "Healthcare",
+        "score": 2.46,
+        "matchedCategories": [
+          "ai",
+          "core-platform",
+          "performance",
+          "security"
+        ],
+        "matchedModules": [],
+        "matchedSignals": [
+          "estimate"
+        ],
+        "matchedStack": [],
+        "referenceHours": 24,
+        "referenceStoryPoints": 8,
+        "complexityBand": "low",
+        "timelineWeeks": "",
+        "costUSD": null,
+        "teamRoles": [
+          "Business Analyst",
+          "Devops",
+          "Project Manager"
+        ],
+        "techStack": {
+          "infrastructure": [
+            "rds"
+          ]
+        },
+        "scopeHighlights": [
+          "Any scope modifications or new feature requests will be documented via a Change Control Addendum and approved in writing before implementation.",
+          "All digital content, documents, and media required will be provided by the client. This proposal does not include the creation of new content unless specifically requested and agreed upon.",
+          "Production launch, monitoring, rapid response support",
+          "Accessibility Compliance Implementation",
+          "Launch & Deployment Support",
+          "Support & Maintenance",
+          "Provides executive oversight and strategic direction.\nServes as the primary point of contact.\nEnsures alignment of project goals with organizational objectives."
+        ],
+        "assumptions": [
+          "City feedback cycles within agreed review windows",
+          "Content provided in structured batches",
+          "Access to existing vendors or systems for integration",
+          "Defined decision points during design and UAT phases",
+          "Post-Launch Support Window",
+          "Following launch, Ahex provides:",
+          "30-day stabilization support (included)",
+          "Ongoing support under annual maintenance agreement",
+          "5. Problem Statement (High Persuasion)",
+          "The City\u2019s website is one of the primary ways residents interact with services, find information, and engage with the community. Over time, municipal websites often become harder to maintain, slower to update, and more difficult for residents to navigate \u2014 especially on mobile devices.",
+          "When service information is difficult to find or request workflows are fragmented, it creates friction for residents and increases manual workload for City staff. Additionally, reliance on vendor-managed systems can limit flexibility when integrating new tools such as 311 platforms, analytics tools, or emerging AI-driven service technologies.",
+          "As digital expectations continue to rise, residents increasingly expect municipal services to function with the same speed, clarity, and mobile usability they experience with commercial platforms. Without a modern, integration-ready platform, cities often face growing technical debt, rising maintenance costs, and limited ability to expand digital services efficiently."
+        ]
+      },
+      {
+        "projectName": "Project Proposal For:",
+        "industry": "Healthcare",
+        "score": 2.46,
+        "matchedCategories": [
+          "ai",
+          "core-platform",
+          "performance",
+          "security"
+        ],
+        "matchedModules": [],
+        "matchedSignals": [
+          "estimate"
+        ],
+        "matchedStack": [],
+        "referenceHours": 8,
+        "referenceStoryPoints": 8,
+        "complexityBand": "low",
+        "timelineWeeks": "",
+        "costUSD": null,
+        "teamRoles": [
+          "Business Analyst",
+          "Devops",
+          "Project Manager"
+        ],
+        "techStack": {
+          "infrastructure": [
+            "rds"
+          ]
+        },
+        "scopeHighlights": [
+          "Any scope modifications or new feature requests will be documented via a Change Control Addendum and approved in writing before implementation.",
+          "All digital content, documents, and media required will be provided by the client. This proposal does not include the creation of new content unless specifically requested and agreed upon.",
+          "Dedicated Support & Maintenance",
+          "Support & Maintenance",
+          "Provides executive oversight and strategic direction.\nServes as the primary point of contact.\nEnsures alignment of project goals with organizational objectives."
+        ],
+        "assumptions": []
+      },
+      {
+        "projectName": "LinkPay Platform MVP Development",
+        "industry": "Healthcare",
+        "score": 2.24,
+        "matchedCategories": [
+          "ai",
+          "core-platform",
+          "performance",
+          "security"
+        ],
+        "matchedModules": [],
+        "matchedSignals": [],
+        "matchedStack": [],
+        "referenceHours": 480,
+        "referenceStoryPoints": 80,
+        "complexityBand": "high",
+        "timelineWeeks": "",
+        "costUSD": null,
+        "teamRoles": [
+          "Devops",
+          "Project Manager",
+          "Qa Engineer"
+        ],
+        "techStack": {
+          "frontend": [
+            "next.js",
+            "react"
+          ],
+          "backend": [
+            "node.js"
+          ],
+          "database": [
+            "postgresql",
+            "redis"
+          ],
+          "infrastructure": [
+            "aws",
+            "rds"
+          ]
+        },
+        "scopeHighlights": [],
+        "assumptions": [
+          "Step 2 \u2014 Core Development (Weeks 3\u201310) \u2014 Parallel Tracks",
+          "Eight weeks of parallel-track development. Each module\u2019s backend and frontend tracks run concurrently against agreed API contracts. A module enters rolling QA as soon as its core functionality is complete \u2014 testing never waits for the full build.",
+          "Step 3 \u2014 Integration QA, UAT & Soft Launch (Weeks 11\u201312)",
+          "All modules have individually passed rolling QA by Week 10. Weeks 11\u201312 deliver full integration testing, client UAT on the assembled platform, security hardening, and controlled soft launch.",
+          "MVP 1 Launch Gate: All items in MVP Readiness Manual 9.4 must be verified before any corridor opens to real users.",
+          "MVP 2 \u2014 8 Weeks (Commences After MVP 1 Pilot Sign-Off)",
+          "MVP 2 uses the same parallel-track model. Discovery is compressed to 1 week since the engineering baseline, Rapyd integration, and LaunchDarkly infrastructure are already in production. Four modules are developed in parallel across Weeks 2\u20136, with full regression, UAT, and GA launch in Weeks 7\u20138.",
+          "Step 1 \u2014 Discovery & Planning (Week 1)",
+          "Step 2 \u2014 Core Development (Weeks 2\u20136) \u2014 Parallel Tracks",
+          "Step 3 \u2014 Full QA, UAT & GA Launch (Weeks 7\u20138)",
+          "The following dedicated in-house team will be assigned exclusively to the LinkPay project. All team members are direct Ahex Technologies employees \u2014 no subcontracting.",
+          "Communication: Monday\u2013Friday 9:30 AM \u2013 5:30 PM IST (overlap with client time zone arranged per milestone needs). Responses within 24 business hours. Bi-weekly sprint reviews via Zoom plus ad hoc sessions as needed. 24/7 incident response during soft launch and pilot periods."
+        ]
+      }
+    ],
+    "historicalEstimateNotes": "Historical guidance blended the current estimate with 3 similar benchmark project(s). Top match: Project Proposal For: (Healthcare) with similarity 2.46. Source: trusted sales-team DOCX benchmarks.",
+    "benchmarkAdjustedHours": 216,
+    "benchmarkAdjustedStoryPoints": 38
+  },
+  "benchmarkMatches": [
+    {
+      "projectName": "Project Proposal For:",
+      "industry": "Healthcare",
+      "score": 2.46,
+      "matchedCategories": [
+        "ai",
+        "core-platform",
+        "performance",
+        "security"
+      ],
+      "matchedModules": [],
+      "matchedSignals": [
+        "estimate"
+      ],
+      "matchedStack": [],
+      "referenceHours": 24,
+      "referenceStoryPoints": 8,
+      "complexityBand": "low",
+      "timelineWeeks": "",
+      "costUSD": null,
+      "teamRoles": [
+        "Business Analyst",
+        "Devops",
+        "Project Manager"
+      ],
+      "techStack": {
+        "infrastructure": [
+          "rds"
+        ]
+      },
+      "scopeHighlights": [
+        "Any scope modifications or new feature requests will be documented via a Change Control Addendum and approved in writing before implementation.",
+        "All digital content, documents, and media required will be provided by the client. This proposal does not include the creation of new content unless specifically requested and agreed upon.",
+        "Production launch, monitoring, rapid response support",
+        "Accessibility Compliance Implementation",
+        "Launch & Deployment Support",
+        "Support & Maintenance",
+        "Provides executive oversight and strategic direction.\nServes as the primary point of contact.\nEnsures alignment of project goals with organizational objectives."
+      ],
+      "assumptions": [
+        "City feedback cycles within agreed review windows",
+        "Content provided in structured batches",
+        "Access to existing vendors or systems for integration",
+        "Defined decision points during design and UAT phases",
+        "Post-Launch Support Window",
+        "Following launch, Ahex provides:",
+        "30-day stabilization support (included)",
+        "Ongoing support under annual maintenance agreement",
+        "5. Problem Statement (High Persuasion)",
+        "The City\u2019s website is one of the primary ways residents interact with services, find information, and engage with the community. Over time, municipal websites often become harder to maintain, slower to update, and more difficult for residents to navigate \u2014 especially on mobile devices.",
+        "When service information is difficult to find or request workflows are fragmented, it creates friction for residents and increases manual workload for City staff. Additionally, reliance on vendor-managed systems can limit flexibility when integrating new tools such as 311 platforms, analytics tools, or emerging AI-driven service technologies.",
+        "As digital expectations continue to rise, residents increasingly expect municipal services to function with the same speed, clarity, and mobile usability they experience with commercial platforms. Without a modern, integration-ready platform, cities often face growing technical debt, rising maintenance costs, and limited ability to expand digital services efficiently."
+      ]
+    },
+    {
+      "projectName": "Project Proposal For:",
+      "industry": "Healthcare",
+      "score": 2.46,
+      "matchedCategories": [
+        "ai",
+        "core-platform",
+        "performance",
+        "security"
+      ],
+      "matchedModules": [],
+      "matchedSignals": [
+        "estimate"
+      ],
+      "matchedStack": [],
+      "referenceHours": 8,
+      "referenceStoryPoints": 8,
+      "complexityBand": "low",
+      "timelineWeeks": "",
+      "costUSD": null,
+      "teamRoles": [
+        "Business Analyst",
+        "Devops",
+        "Project Manager"
+      ],
+      "techStack": {
+        "infrastructure": [
+          "rds"
+        ]
+      },
+      "scopeHighlights": [
+        "Any scope modifications or new feature requests will be documented via a Change Control Addendum and approved in writing before implementation.",
+        "All digital content, documents, and media required will be provided by the client. This proposal does not include the creation of new content unless specifically requested and agreed upon.",
+        "Dedicated Support & Maintenance",
+        "Support & Maintenance",
+        "Provides executive oversight and strategic direction.\nServes as the primary point of contact.\nEnsures alignment of project goals with organizational objectives."
+      ],
+      "assumptions": []
+    },
+    {
+      "projectName": "LinkPay Platform MVP Development",
+      "industry": "Healthcare",
+      "score": 2.24,
+      "matchedCategories": [
+        "ai",
+        "core-platform",
+        "performance",
+        "security"
+      ],
+      "matchedModules": [],
+      "matchedSignals": [],
+      "matchedStack": [],
+      "referenceHours": 480,
+      "referenceStoryPoints": 80,
+      "complexityBand": "high",
+      "timelineWeeks": "",
+      "costUSD": null,
+      "teamRoles": [
+        "Devops",
+        "Project Manager",
+        "Qa Engineer"
+      ],
+      "techStack": {
+        "frontend": [
+          "next.js",
+          "react"
+        ],
+        "backend": [
+          "node.js"
+        ],
+        "database": [
+          "postgresql",
+          "redis"
+        ],
+        "infrastructure": [
+          "aws",
+          "rds"
+        ]
+      },
+      "scopeHighlights": [],
+      "assumptions": [
+        "Step 2 \u2014 Core Development (Weeks 3\u201310) \u2014 Parallel Tracks",
+        "Eight weeks of parallel-track development. Each module\u2019s backend and frontend tracks run concurrently against agreed API contracts. A module enters rolling QA as soon as its core functionality is complete \u2014 testing never waits for the full build.",
+        "Step 3 \u2014 Integration QA, UAT & Soft Launch (Weeks 11\u201312)",
+        "All modules have individually passed rolling QA by Week 10. Weeks 11\u201312 deliver full integration testing, client UAT on the assembled platform, security hardening, and controlled soft launch.",
+        "MVP 1 Launch Gate: All items in MVP Readiness Manual 9.4 must be verified before any corridor opens to real users.",
+        "MVP 2 \u2014 8 Weeks (Commences After MVP 1 Pilot Sign-Off)",
+        "MVP 2 uses the same parallel-track model. Discovery is compressed to 1 week since the engineering baseline, Rapyd integration, and LaunchDarkly infrastructure are already in production. Four modules are developed in parallel across Weeks 2\u20136, with full regression, UAT, and GA launch in Weeks 7\u20138.",
+        "Step 1 \u2014 Discovery & Planning (Week 1)",
+        "Step 2 \u2014 Core Development (Weeks 2\u20136) \u2014 Parallel Tracks",
+        "Step 3 \u2014 Full QA, UAT & GA Launch (Weeks 7\u20138)",
+        "The following dedicated in-house team will be assigned exclusively to the LinkPay project. All team members are direct Ahex Technologies employees \u2014 no subcontracting.",
+        "Communication: Monday\u2013Friday 9:30 AM \u2013 5:30 PM IST (overlap with client time zone arranged per milestone needs). Responses within 24 business hours. Bi-weekly sprint reviews via Zoom plus ad hoc sessions as needed. 24/7 incident response during soft launch and pilot periods."
+      ]
+    }
+  ],
+  "llmNotes": {
+    "used": true,
+    "model": "gpt-5-nano",
+    "nlpUsed": true,
+    "nlpSummary": {
+      "sentenceCount": 10,
+      "candidateRequirementCount": 9,
+      "candidateRequirements": [
+        {
+          "statement": "- The platform must ingest meeting transcripts, emailed notes, requirement documents, and reference URLs into a single workspace.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "ingest"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "- The system should extract functional requirements and non-functional requirements from stakeholder conversations automatically.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "extract"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "all"
+          ]
+        },
+        {
+          "statement": "- Users need AI-assisted classification of requirements into modules, features, integrations, UI, security, and performance.",
+          "requirementTypeHint": "non-functional",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [
+            "security",
+            "performance"
+          ],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "- The tool must convert approved requirements into user stories with acceptance criteria.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "approve"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "- Estimation should recommend story points, hours, and person-weeks using benchmarked delivery patterns from historical projects.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "- The product should simulate sprint-wise timelines for agile teams and milestone-based plans for fixed-scope engagements.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "- Delivery managers need a resource planning view that recommends roles, team mix, and utilization by phase.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "- The solution must flag ambiguous or incomplete requirements and assign a confidence score to the estimate.",
+          "requirementTypeHint": "functional",
+          "functionalSignals": [
+            "estimate"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "statement": "- Performance should support analysis of 500-page document sets with proposal-ready outputs in under 5 minutes.",
+          "requirementTypeHint": "non-functional",
+          "functionalSignals": [
+            "support"
+          ],
+          "nonFunctionalSignals": [
+            "performance"
+          ],
+          "ambiguitySignals": []
+        }
+      ],
+      "sentenceSignals": [
+        {
+          "sentence": "- The platform must ingest meeting transcripts, emailed notes, requirement documents, and reference URLs into a single workspace.",
+          "functionalSignals": [
+            "ingest"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "- The system should extract functional requirements and non-functional requirements from stakeholder conversations automatically.",
+          "functionalSignals": [
+            "extract"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": [
+            "all"
+          ]
+        },
+        {
+          "sentence": "- Users need AI-assisted classification of requirements into modules, features, integrations, UI, security, and performance.",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [
+            "security",
+            "performance"
+          ],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "- The tool must convert approved requirements into user stories with acceptance criteria.",
+          "functionalSignals": [
+            "approve"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "- Estimation should recommend story points, hours, and person-weeks using benchmarked delivery patterns from historical projects.",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "- The product should simulate sprint-wise timelines for agile teams and milestone-based plans for fixed-scope engagements.",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "- Delivery managers need a resource planning view that recommends roles, team mix, and utilization by phase.",
+          "functionalSignals": [],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "- The solution must flag ambiguous or incomplete requirements and assign a confidence score to the estimate.",
+          "functionalSignals": [
+            "estimate"
+          ],
+          "nonFunctionalSignals": [],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "- Enterprise customers require role-based access, audit logging, and secure handling of uploaded project artifacts.",
+          "functionalSignals": [
+            "upload"
+          ],
+          "nonFunctionalSignals": [
+            "audit"
+          ],
+          "ambiguitySignals": []
+        },
+        {
+          "sentence": "- Performance should support analysis of 500-page document sets with proposal-ready outputs in under 5 minutes.",
+          "functionalSignals": [
+            "support"
+          ],
+          "nonFunctionalSignals": [
+            "performance"
+          ],
+          "ambiguitySignals": []
+        }
+      ],
+      "ambiguitySignals": [
+        "all"
+      ],
+      "domainSignals": [
+        "audit logging",
+        "estimate",
+        "resource planning"
+      ],
+      "functionalSignals": [
+        "approve",
+        "estimate",
+        "extract",
+        "ingest",
+        "support",
+        "upload"
+      ],
+      "nonFunctionalSignals": [
+        "audit",
+        "performance",
+        "security"
+      ],
+      "used": true,
+      "pipeline": "spacy-blank-en-sentencizer"
+    },
+    "ambiguities": [
+      "Ambiguity signals present in source text; some requirements may be scoped differently for enterprise versus standard customers."
+    ],
+    "assumptions": [
+      "Ingested data sources include transcripts, notes, documents, and URLs; AI components provide extraction and classification; Performance target for large document analysis is 5 minutes; Enterprise security features include RBAC and audit logging for uploaded artifacts."
+    ],
+    "error": ""
+  },
+  "scopeSummary": {
+    "projectName": "discovery-session",
+    "source": "C:\\Users\\Ahex_Tech\\OneDrive\\Documents\\FirstNode\\samples\\discovery-session.txt",
+    "totalRequirements": 10,
+    "totalUserStories": 10,
+    "totalEstimatedHours": 286,
+    "totalEstimatedPersonWeeks": 7.2,
+    "projectedDurationWeeks": 4,
+    "confidenceScore": 92
+  }
+}

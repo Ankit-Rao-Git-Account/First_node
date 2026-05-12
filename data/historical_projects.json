@@ -1,0 +1,49 @@
+{
+  "projects": [
+    {
+      "name": "Enterprise Discovery Copilot",
+      "industry": "IT Consulting",
+      "categories": ["ai", "integrations", "security", "ui", "core-platform"],
+      "modules": ["AI Analysis Engine", "Integration Hub", "Security & Access", "Workspace UI", "Core Platform"],
+      "domainSignals": ["authentication", "integration", "api", "audit", "dashboard"],
+      "complexityBand": "high",
+      "actualHours": 312,
+      "actualStoryPoints": 54,
+      "stories": [
+        {"statement": "The platform must ingest transcripts, documents, and emails into a unified workspace."},
+        {"statement": "The system should extract requirements and generate user stories with review controls."},
+        {"statement": "Enterprise customers require role-based access, audit logging, and secure file handling."}
+      ]
+    },
+    {
+      "name": "SaaS Scope Automation Portal",
+      "industry": "SaaS Product Teams",
+      "categories": ["core-platform", "ui", "reporting", "performance"],
+      "modules": ["Core Platform", "Workspace UI", "Reporting & Exports", "Performance & Reliability"],
+      "domainSignals": ["dashboard", "reporting", "export", "performance"],
+      "complexityBand": "medium",
+      "actualHours": 228,
+      "actualStoryPoints": 38,
+      "stories": [
+        {"statement": "The product should provide a review dashboard for generated requirements and estimates."},
+        {"statement": "Users need proposal-ready markdown and DOCX exports for client delivery."},
+        {"statement": "Performance should support large requirement documents with timely analysis results."}
+      ]
+    },
+    {
+      "name": "Government Intake Modernization",
+      "industry": "Government IT Projects",
+      "categories": ["integrations", "security", "performance", "core-platform"],
+      "modules": ["Integration Hub", "Security & Access", "Performance & Reliability", "Core Platform"],
+      "domainSignals": ["authentication", "integration", "security", "compliance", "api"],
+      "complexityBand": "high",
+      "actualHours": 356,
+      "actualStoryPoints": 61,
+      "stories": [
+        {"statement": "The system must integrate with agency APIs and route uploaded records securely."},
+        {"statement": "Role-based access, audit trails, and performance controls are required for compliance."},
+        {"statement": "The solution should produce milestone-based estimates for phased government delivery."}
+      ]
+    }
+  ]
+}

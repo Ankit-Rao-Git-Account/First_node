@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Requirement Studio</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg?v=questions-20260508">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/app.css?v=questionnaire-docx-20260511">
+</head>
+<body>
+  <main class="shell">
+    <!-- Topbar -->
+    <section class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M4 6h18M4 13h12M4 20h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
+        </span>
+        <div>
+          <p class="brand-kicker">AI Requirement Gathering</p>
+          <h1>Requirement Studio</h1>
+          <p class="brand-powered">Powered by <strong>Ahex Technologies</strong></p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="topbar-note">Upload messy client input, guide the workflow, and produce estimation-ready outputs with confidence.</div>
+        <div id="status-pill" class="status-pill idle" role="status">Idle</div>
+      </div>
+    </section>
+
+    <!-- Journey -->
+    <section class="journey-strip card">
+      <div class="journey-step">
+        <span class="journey-index">01</span>
+        <div>
+          <strong>Drop input</strong>
+          <p>Paste notes or upload the original client file without cleaning it first.</p>
+        </div>
+      </div>
+      <div class="journey-step">
+        <span class="journey-index">02</span>
+        <div>
+          <strong>Guide the graph</strong>
+          <p>Answer discovery questions and approve requirements only when needed.</p>
+        </div>
+      </div>
+      <div class="journey-step">
+        <span class="journey-index">03</span>
+        <div>
+          <strong>Export with context</strong>
+          <p>Review detailed estimates, coverage, and estimation deliverables.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workspace -->
+    <section class="workspace">
+      <!-- Composer -->
+      <section class="composer card">
+        <div class="card-head">
+          <div>
+            <p class="section-kicker">Input</p>
+            <h3>Compose or upload</h3>
+          </div>
+          <div class="composer-badge">Studio Mode</div>
+        </div>
+
+        <p class="composer-intro-text">Start with whatever you have. The system will extract scope, flag ambiguity, and pause for review only when it should.</p>
+
+        <div class="field-grid">
+          <label class="field">
+            <span>Title</span>
+            <input id="title" type="text" value="inline-input.txt" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>Model Override</span>
+            <input id="model" type="text" placeholder="gpt-5-nano" autocomplete="off">
+          </label>
+          <label class="field">
+            <span>Debug Trace</span>
+            <input id="debug-trace" type="checkbox">
+          </label>
+          <label class="field">
+            <span>Project Type</span>
+            <select id="project-type">
+              <option value="">Select type</option>
+              <option value="enterprise">Enterprise</option>
+              <option value="mvp">MVP</option>
+              <option value="mid_scale">Mid-scale</option>
+              <option value="startup">Startup / pilot</option>
+              <option value="internal_tool">Internal tool</option>
+              <option value="other">Other / unsure</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Current Status</span>
+            <select id="project-current-status">
+              <option value="">Select status</option>
+              <option value="not_developed">Not developed / greenfield</option>
+              <option value="partial_fe">Partially developed - frontend exists</option>
+              <option value="partial_be">Partially developed - backend exists</option>
+              <option value="partial_full_stack">Partially developed - FE + BE exist</option>
+              <option value="code_improvement">Code improvement / refactor</option>
+              <option value="other">Other / unsure</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field field-block">
+          <span>Text Input</span>
+          <textarea id="text-input" rows="1" placeholder="Paste your requirements, notes, or discovery session transcript here..."></textarea>
+        </label>
+
+        <div class="upload-bar">
+          <label class="upload-drop" for="file-input">
+            <input id="file-input" type="file" accept=".txt,.md,.pdf,.docx,.eml">
+            <svg class="upload-icon" width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M12 16V8m0 0-3 3m3-3 3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 16.7A4 4 0 0 0 18 9h-1.26A8 8 0 1 0 4 16.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            <span class="upload-title">Drop a file or click to browse</span>
+            <span class="upload-subtitle">PDF, DOCX, EML, TXT, and Markdown are supported.</span>
+          </label>
+          <div id="selected-file" class="selected-file empty">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2"/><polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2"/></svg>
+            No file selected.
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="analyze-text" class="button button-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            Analyze Text
+          </button>
+          <button id="analyze-file" class="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke="currentColor" stroke-width="2"/><polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2"/></svg>
+            Analyze File
+          </button>
+          <button id="load-sample" class="button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Load Sample
+          </button>
+        </div>
+      </section>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <section class="card stage-card">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">Workflow</p>
+              <h3>Current stage</h3>
+            </div>
+          </div>
+          <div id="stage-summary" class="stage-summary empty">
+            <div class="empty-state">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.5"/><path d="M12 8v4l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <p>No workflow started yet.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card coverage-card">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">Coverage</p>
+              <h3>What was analyzed</h3>
+            </div>
+          </div>
+          <div id="coverage-summary" class="coverage-summary empty">
+            <div class="empty-state">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <p>Run an analysis to see coverage details.</p>
+            </div>
+          </div>
+        </section>
+
+        <section class="card summary-card">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">Result</p>
+              <h3>Analysis summary</h3>
+            </div>
+          </div>
+          <div id="summary" class="summary empty">
+            <div class="empty-state">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="1.5"/><path d="M8 12h8M8 8h5M8 16h6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              <p>No analysis yet.</p>
+            </div>
+          </div>
+          <div class="actions">
+            <a id="download-xlsx" class="button-link disabled" href="#" aria-disabled="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><polyline points="7 10 12 15 17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Download Estimate XLSX
+            </a>
+            <a id="download-xlsx-feature" class="button-link disabled" href="#" aria-disabled="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><polyline points="7 10 12 15 17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Download Feature Listing XLSX
+            </a>
+            <a id="open-estimation" class="button-link disabled" href="#" aria-disabled="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M3 3h18v18H3z" stroke="currentColor" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Open Estimation Studio
+            </a>
+          </div>
+        </section>
+
+        <section class="card vibe-card">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">Tips</p>
+              <h3>Make the run better</h3>
+            </div>
+          </div>
+          <div class="vibe-list">
+            <div class="vibe-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              <div>
+                <strong>Paste rough notes directly</strong>
+                <p>You do not need to pre-format transcripts or workshop notes before running analysis.</p>
+              </div>
+            </div>
+            <div class="vibe-item">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="3" y="3" width="18" height="18" rx="4" stroke="currentColor" stroke-width="2"/></svg>
+              <div>
+                <strong>Use review checkpoints</strong>
+                <p>Discovery and requirement review are the fastest way to improve estimate quality.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </section>
+
+    <!-- Grid results -->
+    <section class="grid-results">
+      <article class="card collapsed" id="requirements-card">
+        <div class="card-head" onclick="toggleCard('requirements-card')">
+          <div>
+            <p class="section-kicker">Requirements</p>
+            <h3>Structured output</h3>
+          </div>
+          <span id="req-count" class="count-badge hidden">0</span>
+        </div>
+        <div id="requirements" class="stack-list empty">
+          <div class="empty-state">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="9" y="3" width="6" height="4" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M9 12h6M9 16h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+            <p>No requirements yet.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card collapsed" id="saved-runs-card">
+        <div class="card-head" onclick="toggleCard('saved-runs-card')">
+          <div>
+            <p class="section-kicker">Saved Runs</p>
+            <h3>Recent analyses</h3>
+          </div>
+          <span id="projects-count" class="count-badge hidden">0</span>
+        </div>
+        <div id="saved-list" class="stack-list empty">
+          <div class="empty-state">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <p>No saved analyses yet.</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Human review -->
+    <section id="review-card" class="card review-card hidden">
+      <div class="card-head">
+        <div>
+          <p class="section-kicker">Human Review</p>
+          <h3 id="review-title">Awaiting input</h3>
+        </div>
+        <span class="review-badge">Action required</span>
+      </div>
+      <p id="review-description" class="review-description"></p>
+      <div id="review-body" class="review-body"></div>
+      <div class="actions">
+        <button id="export-questionnaire" type="button" class="button hidden">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><polyline points="7 10 12 15 17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><line x1="12" y1="15" x2="12" y2="3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          Export Questionnaire DOCX
+        </button>
+        <button id="submit-review" type="button" class="button button-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M22 2L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 2L15 22l-4-9-9-4 20-7z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Submit Review
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p>Powered by <strong>Ahex Technologies</strong></p>
+    </footer>
+  </main>
+
+  <!-- Tech Stack Modal -->
+  <div class="modal-overlay" id="tech-modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Configure Tech Stack</h3>
+        <button class="modal-close" onclick="closeTechModal()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="tech-stack-grid">
+          <div class="tech-category">
+            <label>Frontend Framework</label>
+            <select id="frontend-select">
+              <option value="">Select...</option>
+              <option value="react">React</option>
+              <option value="vue">Vue.js</option>
+              <option value="angular">Angular</option>
+              <option value="svelte">Svelte</option>
+              <option value="nextjs">Next.js</option>
+              <option value="nuxt">Nuxt.js</option>
+            </select>
+          </div>
+          <div class="tech-category">
+            <label>Backend Framework</label>
+            <select id="backend-select">
+              <option value="">Select...</option>
+              <option value="nodejs">Node.js/Express</option>
+              <option value="nestjs">NestJS</option>
+              <option value="python-django">Python/Django</option>
+              <option value="python-flask">Python/Flask</option>
+              <option value="python-fastapi">Python/FastAPI</option>
+              <option value="java-spring">Java/Spring Boot</option>
+              <option value="dotnet">.NET Core</option>
+              <option value="ruby-rails">Ruby on Rails</option>
+              <option value="go">Go/Gin</option>
+              <option value="php-laravel">PHP/Laravel</option>
+            </select>
+          </div>
+          <div class="tech-category">
+            <label>Database</label>
+            <select id="database-select">
+              <option value="">Select...</option>
+              <option value="postgresql">PostgreSQL</option>
+              <option value="mysql">MySQL</option>
+              <option value="mongodb">MongoDB</option>
+              <option value="redis">Redis</option>
+              <option value="dynamodb">DynamoDB</option>
+              <option value="cassandra">Cassandra</option>
+              <option value="elasticsearch">Elasticsearch</option>
+              <option value="sqlite">SQLite</option>
+            </select>
+          </div>
+          <div class="tech-category">
+            <label>Cloud Provider</label>
+            <select id="cloud-select">
+              <option value="">Select...</option>
+              <option value="aws">AWS</option>
+              <option value="azure">Microsoft Azure</option>
+              <option value="gcp">Google Cloud Platform</option>
+              <option value="digitalocean">DigitalOcean</option>
+              <option value="heroku">Heroku</option>
+            </select>
+          </div>
+          <div class="tech-category">
+            <label>Mobile Platform</label>
+            <select id="mobile-select">
+              <option value="">Select...</option>
+              <option value="react-native">React Native</option>
+              <option value="flutter">Flutter</option>
+              <option value="ionic">Ionic</option>
+              <option value="native-ios">Native iOS</option>
+              <option value="native-android">Native Android</option>
+            </select>
+          </div>
+          <div class="tech-category">
+            <label>DevOps/CI-CD</label>
+            <select id="devops-select">
+              <option value="">Select...</option>
+              <option value="docker">Docker</option>
+              <option value="kubernetes">Kubernetes</option>
+              <option value="jenkins">Jenkins</option>
+              <option value="github-actions">GitHub Actions</option>
+              <option value="gitlab-ci">GitLab CI</option>
+              <option value="circleci">CircleCI</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions" style="margin-top: 20px;">
+          <button class="button button-primary" onclick="saveTechStack()">Save Configuration</button>
+          <button class="button" onclick="closeTechModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=questionnaire-docx-20260511"></script>
+</body>
+</html>
