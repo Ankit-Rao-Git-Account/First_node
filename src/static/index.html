@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/app.css?v=questionnaire-docx-20260511">
+  <link rel="stylesheet" href="/static/app.css?v=multi-file-20260511">
 </head>
 <body>
   <main class="shell">
@@ -84,7 +84,7 @@
           </label>
           <label class="field">
             <span>Project Type</span>
-            <select id="project-type">
+            <select id="project-type" required>
               <option value="">Select type</option>
               <option value="enterprise">Enterprise</option>
               <option value="mvp">MVP</option>
@@ -96,7 +96,7 @@
           </label>
           <label class="field">
             <span>Current Status</span>
-            <select id="project-current-status">
+            <select id="project-current-status" required>
               <option value="">Select status</option>
               <option value="not_developed">Not developed / greenfield</option>
               <option value="partial_fe">Partially developed - frontend exists</option>
@@ -115,9 +115,9 @@
 
         <div class="upload-bar">
           <label class="upload-drop" for="file-input">
-            <input id="file-input" type="file" accept=".txt,.md,.pdf,.docx,.eml">
+            <input id="file-input" type="file" accept=".txt,.md,.pdf,.docx,.eml" multiple>
             <svg class="upload-icon" width="32" height="32" viewBox="0 0 24 24" fill="none"><path d="M12 16V8m0 0-3 3m3-3 3 3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 16.7A4 4 0 0 0 18 9h-1.26A8 8 0 1 0 4 16.7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-            <span class="upload-title">Drop a file or click to browse</span>
+            <span class="upload-title">Drop files or click to browse</span>
             <span class="upload-subtitle">PDF, DOCX, EML, TXT, and Markdown are supported.</span>
           </label>
           <div id="selected-file" class="selected-file empty">
@@ -390,6 +390,6 @@
     </div>
   </div>
 
-  <script src="/static/app.js?v=questionnaire-docx-20260511"></script>
+  <script src="/static/app.js?v=multi-file-20260511"></script>
 </body>
 </html>

@@ -6,7 +6,7 @@ from ..core.db import session_scope
 from ..core.services.project_service import (
     clear_project_review_state,
     get_project,
-    latest_project_file,
+    list_project_files,
     project_graph_state,
     persist_analysis_result,
     set_project_graph_state,
@@ -126,8 +126,9 @@ def execute_analysis_task(
                 message=message,
             )
             project = get_project(db, project_id)
-            project_file = latest_project_file(db, project_id)
-            if not project or not project_file:
+            project_files = list_project_files(db, project_id) if project else []
+            project_file = project_files[-1] if project_files else None
+            if not project or not project_files:
                 update_job(
                     db,
                     job_id,
@@ -143,7 +144,17 @@ def execute_analysis_task(
                 {
                     "project_id": project_id,
                     "job_id": job_id,
-                    "storage_path": project_file.storage_path,
+                    "storage_path": project_file.storage_path if project_file else "",
+                    "storage_paths": [item.storage_path for item in project_files],
+                    "source_files": [
+                        {
+                            "filename": item.filename,
+                            "storage_path": item.storage_path,
+                            "mime_type": item.mime_type,
+                            "size_bytes": item.size_bytes,
+                        }
+                        for item in project_files
+                    ],
                     "llm_provider": llm_provider or project.llm_provider,
                     "llm_model": llm_model or project.llm_model,
                     "debug_trace": bool(debug_trace),

@@ -7,6 +7,8 @@ class RequirementStudioState(TypedDict, total=False):
     project_id: int
     job_id: int
     storage_path: str
+    storage_paths: list[str]
+    source_files: list[dict[str, Any]]
     title: str
     llm_provider: str | None
     llm_model: str | None

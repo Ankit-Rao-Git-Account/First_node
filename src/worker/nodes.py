@@ -2645,21 +2645,50 @@ def _build_estimation_json(
 
 
 def parse_document_node(state: RequirementStudioState) -> RequirementStudioState:
-    storage_path = str(state["storage_path"])
-    suffix = Path(storage_path).suffix.lower()
+    storage_paths_raw = state.get("storage_paths") or [state.get("storage_path")]
+    storage_paths = [str(path).strip() for path in storage_paths_raw if str(path or "").strip()]
+    if not storage_paths:
+        raise RuntimeError("Workflow state is missing uploaded file paths.")
 
-    if suffix == ".pdf":
-        # Strict semantic parsing: produce Markdown that preserves tables when detected.
-        raw = extract_semantic_markdown_from_pdf(Path(storage_path))
-        document: dict[str, Any] = {
-            "source": storage_path,
-            "sourceType": ".pdf",
-            "title": Path(storage_path).name,
-            "raw": raw,
-            "lines": [line.strip() for line in raw.splitlines() if line.strip()],
-        }
+    parsed_documents: list[dict[str, Any]] = []
+    for storage_path in storage_paths:
+        suffix = Path(storage_path).suffix.lower()
+        if suffix == ".pdf":
+            # Semantic-first parsing preserves layout when available, with local fallback.
+            raw = extract_semantic_markdown_from_pdf(Path(storage_path))
+            parsed_documents.append(
+                {
+                    "source": storage_path,
+                    "sourceType": ".pdf",
+                    "title": Path(storage_path).name,
+                    "raw": raw,
+                    "lines": [line.strip() for line in raw.splitlines() if line.strip()],
+                }
+            )
+        else:
+            parsed_documents.append(read_supported_file(storage_path))
+
+    if len(parsed_documents) == 1:
+        document = parsed_documents[0]
     else:
-        document = read_supported_file(storage_path)
+        combined_parts: list[str] = []
+        combined_lines: list[str] = []
+        for index, item in enumerate(parsed_documents, start=1):
+            title = str(item.get("title") or Path(str(item.get("source") or "")).name or f"File {index}")
+            raw = str(item.get("raw") or "").strip()
+            header = f"# Source File {index}: {title}"
+            combined_parts.append(f"{header}\n\n{raw}" if raw else header)
+            combined_lines.extend([header, *[line.strip() for line in raw.splitlines() if line.strip()]])
+
+        document = {
+            "source": [item.get("source") for item in parsed_documents],
+            "sourceType": ".multi",
+            "title": f"{len(parsed_documents)} uploaded files",
+            "raw": "\n\n---\n\n".join(combined_parts).strip(),
+            "lines": combined_lines,
+            "documents": parsed_documents,
+        }
+
     input_collection = build_project_intake(document, project_id=state.get("project_id"))
     project_context = _project_context_from_state(state)
     project_context_note = _project_context_text(project_context)

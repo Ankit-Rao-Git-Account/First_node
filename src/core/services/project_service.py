@@ -96,6 +96,15 @@ def latest_project_file(db: Session, project_id: int) -> ProjectFile | None:
     return db.execute(stmt).scalar_one_or_none()
 
 
+def list_project_files(db: Session, project_id: int) -> list[ProjectFile]:
+    stmt = (
+        select(ProjectFile)
+        .where(ProjectFile.project_id == project_id)
+        .order_by(ProjectFile.id.asc())
+    )
+    return list(db.execute(stmt).scalars().all())
+
+
 def create_job(db: Session, project_id: int, job_type: str = "analysis", message: str | None = None) -> JobRun:
     project = db.get(Project, project_id)
     if project:

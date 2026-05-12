@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/unified.css?v=questionnaire-docx-20260511">
+  <link rel="stylesheet" href="/static/unified.css?v=multi-file-20260511">
 </head>
 <body>
   <!-- Header -->
@@ -41,11 +41,11 @@
 
       <div class="input-container">
         <div class="upload-zone" id="upload-zone" role="button" tabindex="0" aria-label="Upload file">
-          <input type="file" id="file-input" accept=".txt,.md,.pdf,.docx,.eml">
+          <input type="file" id="file-input" accept=".txt,.md,.pdf,.docx,.eml" multiple>
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
           </svg>
-          <div class="upload-text">Drop file or click to browse</div>
+          <div class="upload-text">Drop files or click to browse</div>
           <div class="upload-hint">.txt .md .pdf .docx .eml</div>
         </div>
         <div id="selected-file" class="selected-file empty">No file selected.</div>
@@ -56,7 +56,7 @@
       <div class="intake-context" aria-label="Project context">
         <div class="field-mini">
           <div class="field-mini-label">Project type</div>
-          <select id="project-type">
+          <select id="project-type" required>
             <option value="">Select type</option>
             <option value="enterprise">Enterprise</option>
             <option value="mvp">MVP</option>
@@ -68,7 +68,7 @@
         </div>
         <div class="field-mini">
           <div class="field-mini-label">Current status</div>
-          <select id="project-current-status">
+          <select id="project-current-status" required>
             <option value="">Select status</option>
             <option value="not_developed">Not developed / greenfield</option>
             <option value="partial_fe">Partially developed - frontend exists</option>
@@ -215,6 +215,6 @@
     </div>
   </div>
 
-  <script src="/static/app.js?v=questionnaire-docx-20260511"></script>
+  <script src="/static/app.js?v=multi-file-20260511"></script>
 </body>
 </html>

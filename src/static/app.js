@@ -305,12 +305,21 @@ function renderStageSummary(status, message = "") {
 }
 
 function requestConfig() {
+  const projectType = projectTypeInput ? projectTypeInput.value || "" : "";
+  const projectCurrentStatus = projectCurrentStatusInput ? projectCurrentStatusInput.value || "" : "";
+  if (!projectType) {
+    throw new Error("Select project type before submitting.");
+  }
+  if (!projectCurrentStatus) {
+    throw new Error("Select current project status before submitting.");
+  }
+
   return {
     title: titleInput.value || "inline-input.txt",
     llm_provider: "openai",
     llm_model: modelInput.value || null,
-    project_type: projectTypeInput ? projectTypeInput.value || null : null,
-    project_current_status: projectCurrentStatusInput ? projectCurrentStatusInput.value || null : null,
+    project_type: projectType,
+    project_current_status: projectCurrentStatus,
     debug_trace: Boolean(debugTraceEl && debugTraceEl.checked)
   };
 }
@@ -355,17 +364,28 @@ function formatCount(value) {
 
 function updateSelectedFile() {
   if (!fileInput || !selectedFileEl) return;
-  const file = fileInput.files[0];
-  if (!file) {
+  const files = Array.from(fileInput.files || []);
+  if (!files.length) {
     selectedFileEl.className = "selected-file empty";
     selectedFileEl.textContent = "No file selected.";
     return;
   }
 
   selectedFileEl.className = "selected-file";
+  if (files.length === 1) {
+    const file = files[0];
+    selectedFileEl.innerHTML = `
+      <strong>${file.name}</strong><br>
+      ${(file.size / 1024).toFixed(1)} KB | ${file.type || "unknown MIME type"}
+    `;
+    return;
+  }
+
+  const totalSize = files.reduce((sum, file) => sum + file.size, 0);
   selectedFileEl.innerHTML = `
-    <strong>${file.name}</strong><br>
-    ${(file.size / 1024).toFixed(1)} KB | ${file.type || "unknown MIME type"}
+    <strong>${files.length} files selected</strong><br>
+    ${(totalSize / 1024).toFixed(1)} KB total<br>
+    ${files.slice(0, 4).map((file) => escapeHtml(file.name)).join(", ")}${files.length > 4 ? "..." : ""}
   `;
 }
 
@@ -580,9 +600,9 @@ function renderPendingReview(data, projectId = null) {
       const items = (catalog[category.key] || []).map((name) => `
         <div class="tech-choice-card">
           <label class="tech-choice-head">
-            <input type="checkbox" data-tech-choice data-tech-category="${escapeHtml(category.key)}" data-tech-name="${escapeHtml(name)}">
+            <input type="radio" name="tech-${escapeHtml(category.key)}" data-tech-choice data-tech-category="${escapeHtml(category.key)}" data-tech-name="${escapeHtml(name)}">
             <span class="tech-choice-name">${escapeHtml(name)}</span>
-            <span class="badge">optional</span>
+            <span class="badge">single choice</span>
           </label>
           <div class="tech-choice-controls">
             <select data-tech-proficiency data-tech-category="${escapeHtml(category.key)}" data-tech-name="${escapeHtml(name)}" disabled>
@@ -616,11 +636,13 @@ function renderPendingReview(data, projectId = null) {
       checkbox.addEventListener("change", () => {
         const category = checkbox.dataset.techCategory;
         const name = checkbox.dataset.techName;
-        const enabled = checkbox.checked;
+        reviewBodyEl.querySelectorAll(`[data-tech-proficiency][data-tech-category="${category}"], [data-tech-version][data-tech-category="${category}"]`).forEach((control) => {
+          control.disabled = true;
+        });
         const prof = reviewBodyEl.querySelector(`select[data-tech-proficiency][data-tech-category="${category}"][data-tech-name="${name}"]`);
         const ver = reviewBodyEl.querySelector(`input[data-tech-version][data-tech-category="${category}"][data-tech-name="${name}"]`);
-        if (prof) prof.disabled = !enabled;
-        if (ver) ver.disabled = !enabled;
+        if (prof) prof.disabled = false;
+        if (ver) ver.disabled = false;
       });
     });
   } else {
@@ -725,9 +747,11 @@ async function createProject(name, config) {
   });
 }
 
-async function uploadProjectFile(projectId, file) {
+async function uploadProjectFiles(projectId, files) {
   const form = new FormData();
-  form.append("file", file);
+  Array.from(files || []).forEach((file) => {
+    form.append("files", file);
+  });
   return apiJson(`/api/projects/${projectId}/files`, {
     method: "POST",
     body: form
@@ -789,13 +813,17 @@ async function refreshProjects() {
   renderProjects(await apiJson("/api/projects"));
 }
 
-async function runProjectFlow(file, explicitTitle = null) {
+async function runProjectFlow(files, explicitTitle = null) {
+  const fileList = Array.from(files || []);
+  if (!fileList.length) {
+    throw new Error("Choose at least one file before analyzing.");
+  }
   const config = requestConfig();
-  const title = explicitTitle || file.name || config.title;
+  const title = explicitTitle || (fileList.length === 1 ? fileList[0].name : `${fileList[0].name} + ${fileList.length - 1} more`) || config.title;
   const project = await createProject(title, config);
   currentProjectId = project.id;
-  setStatus("loading", "Uploading file");
-  await uploadProjectFile(project.id, file);
+  setStatus("loading", `Uploading ${fileList.length} file${fileList.length === 1 ? "" : "s"}`);
+  await uploadProjectFiles(project.id, fileList);
   setStatus("loading", "Queueing job");
   const job = await startProjectProcessing(project.id, config);
   await pollJob(job.job_id);
@@ -811,15 +839,16 @@ async function analyzeText() {
 
   const config = requestConfig();
   const file = new File([content], config.title || "inline-input.txt", { type: "text/plain" });
-  await runProjectFlow(file, config.title || "inline-input.txt");
+  await runProjectFlow([file], config.title || "inline-input.txt");
 }
 
 async function analyzeFile() {
-  const file = fileInput.files[0];
-  if (!file) {
-    throw new Error("Choose a file before analyzing.");
+  const files = Array.from(fileInput.files || []);
+  if (!files.length) {
+    throw new Error("Choose at least one file before analyzing.");
   }
-  await runProjectFlow(file, file.name);
+  const title = files.length === 1 ? files[0].name : `${files[0].name} + ${files.length - 1} more`;
+  await runProjectFlow(files, title);
 }
 
 async function loadSample() {

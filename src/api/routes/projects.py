@@ -20,7 +20,7 @@ from ...core.services.project_service import (
     persist_analysis_result,
     project_graph_state,
     get_project,
-    latest_project_file,
+    list_project_files,
 )
 from ...core.storage import save_project_file
 from ...generation import apply_estimation_editor_payload, build_estimation_editor_payload, build_estimation_workbook
@@ -187,29 +187,50 @@ def list_projects_endpoint(db: Session = Depends(get_db)) -> list[dict]:
 
 
 @router.post("/{project_id}/files")
-async def upload_project_file(project_id: int, file: UploadFile = File(...), db: Session = Depends(get_db)) -> dict:
+async def upload_project_file(
+    project_id: int,
+    files: list[UploadFile] | None = File(None),
+    file: UploadFile | None = File(None),
+    db: Session = Depends(get_db),
+) -> dict:
     project = get_project(db, project_id)
     if not project:
         raise HTTPException(status_code=404, detail=f"Project not found: {project_id}")
 
-    content = await file.read()
-    if not content:
-        raise HTTPException(status_code=400, detail="Uploaded file is empty.")
+    incoming_files = list(files or [])
+    if file is not None:
+        incoming_files.append(file)
+    if not incoming_files:
+        raise HTTPException(status_code=400, detail="Upload at least one file.")
 
-    destination = save_project_file(project_id, file.filename or "uploaded.txt", content)
-    project_file = add_project_file(
-        db,
-        project_id=project_id,
-        filename=file.filename or destination.name,
-        storage_path=str(destination),
-        mime_type=file.content_type,
-        size_bytes=len(content),
-    )
+    uploaded: list[dict] = []
+    for item in incoming_files:
+        content = await item.read()
+        if not content:
+            raise HTTPException(status_code=400, detail=f"Uploaded file is empty: {item.filename or 'unnamed file'}")
+
+        destination = save_project_file(project_id, item.filename or "uploaded.txt", content)
+        project_file = add_project_file(
+            db,
+            project_id=project_id,
+            filename=item.filename or destination.name,
+            storage_path=str(destination),
+            mime_type=item.content_type,
+            size_bytes=len(content),
+        )
+        uploaded.append(
+            {
+                "file_id": project_file.id,
+                "project_id": project_id,
+                "filename": project_file.filename,
+                "storage_path": project_file.storage_path,
+            }
+        )
+
     return {
-        "file_id": project_file.id,
         "project_id": project_id,
-        "filename": project_file.filename,
-        "storage_path": project_file.storage_path,
+        "files": uploaded,
+        "file_count": len(uploaded),
     }
 
 
@@ -222,7 +243,7 @@ def process_project_endpoint(
     project = get_project(db, project_id)
     if not project:
         raise HTTPException(status_code=404, detail=f"Project not found: {project_id}")
-    if not latest_project_file(db, project_id):
+    if not list_project_files(db, project_id):
         raise HTTPException(status_code=400, detail="Upload a file before starting analysis.")
 
     job = create_job(db, project_id, message="Queued for analysis")
